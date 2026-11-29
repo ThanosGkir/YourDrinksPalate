@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YourDrinksPalate — Spirit & Cocktail Recommender & Taste Predictor</title>
+  <title>YourDrinksPalate</title>
   <!-- Tumbler Glass (🥃) SVG Favicon -->
   <link
     rel="icon"
@@ -96,30 +96,49 @@
       </div>
     </div>
 
-    <!-- App Header with Matching 🥃 Logo -->
-    <header class="px-5 pt-2 pb-3 border-b border-zinc-800/80 bg-zinc-950/95 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2">
-        <span class="text-2xl leading-none select-none" aria-hidden="true">🥃</span>
-        <div>
-          <h1 class="text-base font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent leading-tight">
+    <!-- App Header with Matching 🥃 Logo, EN/ΕΛ Language Toggle & Guide Button -->
+    <header class="px-4 pt-2 pb-3 border-b border-zinc-800/80 bg-zinc-950/95 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-2xl leading-none select-none shrink-0" aria-hidden="true">🥃</span>
+        <div class="min-w-0">
+          <h1 class="text-[15px] font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent leading-tight truncate">
             YourDrinksPalate
           </h1>
-          <p class="text-[11px] text-zinc-400">Personal Spirit &amp; Cocktail Matcher</p>
+          <p id="headerSubtitle" class="text-[10px] text-zinc-400 truncate">Personal Spirit &amp; Cocktail Matcher</p>
         </div>
       </div>
-      <button
-        type="button"
-        id="headerGuideBtn"
-        onclick="toggleGuideModal(true)"
-        aria-label="Open Score & Stars Guide"
-        class="px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-amber-500/45 text-amber-300 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition active:scale-95"
-      >
-        <span class="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 flex items-center justify-center text-[10px] font-black leading-none">?</span>
-        <span>Guide</span>
-      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Language Toggle (EN | ΕΛ) -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-full p-0.5 flex items-center text-[10px] font-extrabold" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            id="langBtn-en"
+            onclick="setLanguage('en')"
+            class="px-2 py-1 rounded-full bg-amber-500 text-zinc-950 transition"
+          >EN</button>
+          <button
+            type="button"
+            id="langBtn-el"
+            onclick="setLanguage('el')"
+            class="px-2 py-1 rounded-full text-zinc-400 hover:text-zinc-200 transition"
+          >ΕΛ</button>
+        </div>
+
+        <!-- Guide Button -->
+        <button
+          type="button"
+          id="headerGuideBtn"
+          onclick="toggleGuideModal(true)"
+          class="px-2.5 py-1.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-amber-500/45 text-amber-300 text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition active:scale-95"
+        >
+          <span class="w-3.5 h-3.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 flex items-center justify-center text-[9px] font-black leading-none">?</span>
+          <span id="guideBtnLabel">Guide</span>
+        </button>
+      </div>
     </header>
 
-    <!-- Interactive Guide Modal Overlay (Explains % Match vs Predicted ★ vs Your Rating ★) -->
+    <!-- Interactive Guide Modal Overlay -->
     <div
       id="guideModal"
       onclick="if (event.target === this) toggleGuideModal(false)"
@@ -129,7 +148,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 flex items-center justify-center text-xs font-black">?</span>
-            <h2 class="text-sm font-extrabold text-white">How Scores &amp; Stars Work</h2>
+            <h2 id="guideModalTitle" class="text-sm font-extrabold text-white">How Scores &amp; Stars Work</h2>
           </div>
           <button
             type="button"
@@ -139,37 +158,37 @@
           >×</button>
         </div>
 
-        <p class="text-[11px] text-zinc-400 leading-relaxed">
+        <p id="guideModalIntro" class="text-[11px] text-zinc-400 leading-relaxed">
           YourDrinksPalate uses three clear numbers so you always know how well a drink fits before and after ordering:
         </p>
 
         <div class="space-y-2.5">
           <div class="bg-zinc-950/90 border border-emerald-500/30 rounded-2xl p-3">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-emerald-400">% Match • Flavor Similarity</span>
+              <span id="guideCard1Title" class="text-xs font-extrabold text-emerald-400">% Match • Flavor Similarity</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">0–99%</span>
             </div>
-            <p class="text-[11px] text-zinc-300 leading-relaxed">
+            <p id="guideCard1Body" class="text-[11px] text-zinc-300 leading-relaxed">
               Shows how closely a drink's 5 flavor notes (Sweet, Acidity, Bitterness, Smoke, Herbal) align with your Taste Profile.
             </p>
           </div>
 
           <div class="bg-zinc-950/90 border border-amber-500/30 rounded-2xl p-3">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-amber-400">Predicted ★ • Estimated Enjoyment</span>
+              <span id="guideCard2Title" class="text-xs font-extrabold text-amber-400">Predicted ★ • Estimated Enjoyment</span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">1.0–5.0 ★</span>
             </div>
-            <p class="text-[11px] text-zinc-300 leading-relaxed">
+            <p id="guideCard2Body" class="text-[11px] text-zinc-300 leading-relaxed">
               Your personal enjoyment forecast before ordering. In <strong>Taste Predictor</strong>, it updates live when you test serving styles like Ice, Water, or a Citrus Twist.
             </p>
           </div>
 
           <div class="bg-zinc-950/90 border border-sky-500/30 rounded-2xl p-3">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-sky-400">Your Rating ★ • Trains Your Profile</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">1–5 ★ Log</span>
+              <span id="guideCard3Title" class="text-xs font-extrabold text-sky-400">Your Rating ★ • Trains Your Profile</span>
+              <span id="guideCard3Badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">1–5 ★ Log</span>
             </div>
-            <p class="text-[11px] text-zinc-300 leading-relaxed">
+            <p id="guideCard3Body" class="text-[11px] text-zinc-300 leading-relaxed">
               The rating you give after tasting a drink. Giving <strong>4–5★</strong> automatically boosts those flavors in your profile; <strong>1–2★</strong> dials them down.
             </p>
           </div>
@@ -177,6 +196,7 @@
 
         <button
           type="button"
+          id="guideGotItBtn"
           onclick="toggleGuideModal(false)"
           class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-extrabold text-xs shadow-md active:scale-[0.99] transition"
         >
@@ -198,8 +218,8 @@
           onclick="setQuizCollapsed(false)"
           class="hidden w-full py-2.5 px-3.5 rounded-2xl bg-zinc-900/90 hover:bg-zinc-900 hover:border-amber-400/60 border border-amber-500/35 flex items-center justify-between gap-2 transition active:scale-[0.99]"
         >
-          <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-            <span>✨ Quick Taste Quiz</span>
+          <span id="quizCollapsedTitle" class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+            ✨ Quick Taste Quiz
           </span>
           <span id="quizCollapsedBadge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold">
             ✓ Applied • Retake
@@ -210,13 +230,14 @@
         <div id="quizExpandedCard" class="bg-gradient-to-br from-amber-500/12 via-zinc-900 to-zinc-900 border border-amber-500/30 rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-extrabold text-amber-300">✨ Quick Taste Quiz</span>
+              <span id="quizHeaderTitle" class="text-xs font-extrabold text-amber-300">✨ Quick Taste Quiz</span>
               <span id="quizStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 font-semibold">
                 Step 1 of 3
               </span>
             </div>
             <button
               type="button"
+              id="quizHideBtn"
               onclick="setQuizCollapsed(true)"
               class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 font-semibold transition"
             >
@@ -226,15 +247,15 @@
 
           <!-- Step 1: Morning Cup -->
           <div id="quiz-step-0" class="quiz-step space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">1. How do you take your morning cup?</p>
+            <p id="quizQ1Text" class="text-xs font-semibold text-zinc-200">1. How do you take your morning cup?</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-              <button type="button" data-q="coffee" data-val="latte" onclick="answerQuiz('coffee', 'latte')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-coffee-latte" data-q="coffee" data-val="latte" onclick="answerQuiz('coffee', 'latte')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🥛 Sweet &amp; creamy
               </button>
-              <button type="button" data-q="coffee" data-val="espresso" onclick="answerQuiz('coffee', 'espresso')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-coffee-espresso" data-q="coffee" data-val="espresso" onclick="answerQuiz('coffee', 'espresso')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 ☕ Black espresso
               </button>
-              <button type="button" data-q="coffee" data-val="campfire" onclick="answerQuiz('coffee', 'campfire')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-coffee-campfire" data-q="coffee" data-val="campfire" onclick="answerQuiz('coffee', 'campfire')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🔥 Dark smoky roast
               </button>
             </div>
@@ -242,15 +263,15 @@
 
           <!-- Step 2: Favorite Snack -->
           <div id="quiz-step-1" class="quiz-step hidden space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">2. Pick a favorite snack flavor:</p>
+            <p id="quizQ2Text" class="text-xs font-semibold text-zinc-200">2. Pick a favorite snack flavor:</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-              <button type="button" data-q="snack" data-val="fruit" onclick="answerQuiz('snack', 'fruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-snack-fruit" data-q="snack" data-val="fruit" onclick="answerQuiz('snack', 'fruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🍯 Fruit &amp; honey
               </button>
-              <button type="button" data-q="snack" data-val="darkchoco" onclick="answerQuiz('snack', 'darkchoco')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-snack-darkchoco" data-q="snack" data-val="darkchoco" onclick="answerQuiz('snack', 'darkchoco')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🍫 Dark chocolate
               </button>
-              <button type="button" data-q="snack" data-val="bbq" onclick="answerQuiz('snack', 'bbq')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-snack-bbq" data-q="snack" data-val="bbq" onclick="answerQuiz('snack', 'bbq')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🍖 Smoked BBQ
               </button>
             </div>
@@ -258,15 +279,15 @@
 
           <!-- Step 3: Fresh Note -->
           <div id="quiz-step-2" class="quiz-step hidden space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">3. Which fresh note appeals most?</p>
+            <p id="quizQ3Text" class="text-xs font-semibold text-zinc-200">3. Which fresh note appeals most?</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-              <button type="button" data-q="fresh" data-val="grapefruit" onclick="answerQuiz('fresh', 'grapefruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-fresh-grapefruit" data-q="fresh" data-val="grapefruit" onclick="answerQuiz('fresh', 'grapefruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🍋 Tart grapefruit
               </button>
-              <button type="button" data-q="fresh" data-val="orange" onclick="answerQuiz('fresh', 'orange')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-fresh-orange" data-q="fresh" data-val="orange" onclick="answerQuiz('fresh', 'orange')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🍊 Sweet orange
               </button>
-              <button type="button" data-q="fresh" data-val="herbs" onclick="answerQuiz('fresh', 'herbs')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
+              <button type="button" id="qBtn-fresh-herbs" data-q="fresh" data-val="herbs" onclick="answerQuiz('fresh', 'herbs')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 🌿 Fresh herbs
               </button>
             </div>
@@ -288,17 +309,17 @@
 
         <!-- Unified Taste Profile Card (Radar + Sleek 5-Stop Stepped Sliders) -->
         <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Your Taste Profile</span>
-              <p class="text-[11px] text-zinc-400">Slide each flavor across 5 levels</p>
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="profileCardTitle" class="text-[11px] uppercase tracking-wider font-bold text-amber-400 block">Your Taste Profile</span>
+              <p id="profileCardSubtitle" class="text-[11px] text-zinc-400 truncate">Slide each flavor across 5 levels</p>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 shrink-0">
               <span id="dnaSummaryBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-200 font-semibold">Sweet &amp; Citrus</span>
               <button
                 type="button"
+                id="profileResetBtn"
                 onclick="resetSlidersToDefault()"
-                title="Reset flavors to default"
                 class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[10px] font-bold text-zinc-400 hover:text-zinc-200 transition"
               >
                 Reset
@@ -311,19 +332,19 @@
             <svg id="dnaRadarSvg" width="195" height="175" viewBox="0 0 220 205"></svg>
           </div>
 
-          <!-- Radar Legend (Shown when Ratings/Favorites refine the profile) -->
+          <!-- Radar Legend -->
           <div id="dnaRadarLegend" class="hidden flex items-center justify-center gap-4 text-[10px] py-1 px-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800/80">
-            <span class="flex items-center gap-1.5 text-amber-400 font-semibold">
+            <span id="legendBaseLabel" class="flex items-center gap-1.5 text-amber-400 font-semibold">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Base Settings
             </span>
-            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
+            <span id="legendLearnedLabel" class="flex items-center gap-1.5 text-emerald-400 font-semibold">
               <span class="w-3 border-t-2 border-dashed border-emerald-400"></span> Learned From Ratings
             </span>
           </div>
 
           <!-- Plain-English Profile Learning Explanation Box -->
           <div id="profileLearningBox" class="hidden bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-2.5 space-y-1.5">
-            <span class="text-[10px] font-extrabold text-emerald-300 block">✨ Updated From Your Ratings</span>
+            <span id="profileLearningHeader" class="text-[10px] font-extrabold text-emerald-300 block">✨ Updated From Your Ratings</span>
             <p id="profileLearningText" class="text-[11px] text-zinc-200 leading-relaxed"></p>
             <div id="profileShiftChips" class="flex flex-wrap gap-1.5"></div>
           </div>
@@ -342,11 +363,11 @@
               onscroll="updateScrollArrows('presetStrip')"
               class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
             >
-              <button type="button" onclick="applyPreset(25, 25, 75, 100, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🔥 Peat &amp; Bitter</button>
-              <button type="button" onclick="applyPreset(75, 75, 25, 0, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🍋 Citrus &amp; Sweet</button>
-              <button type="button" onclick="applyPreset(25, 75, 50, 0, 100)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🌿 Botanical Fresh</button>
-              <button type="button" onclick="applyPreset(75, 25, 50, 50, 25)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🥃 Aged Sipper</button>
-              <button type="button" onclick="applyPreset(50, 100, 25, 0, 75)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">☀️ Summer Spritz</button>
+              <button type="button" id="presetBtn-peat" onclick="applyPreset(25, 25, 75, 100, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🔥 Peat &amp; Bitter</button>
+              <button type="button" id="presetBtn-citrus" onclick="applyPreset(75, 75, 25, 0, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🍋 Citrus &amp; Sweet</button>
+              <button type="button" id="presetBtn-botanical" onclick="applyPreset(25, 75, 50, 0, 100)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🌿 Botanical Fresh</button>
+              <button type="button" id="presetBtn-aged" onclick="applyPreset(75, 25, 50, 50, 25)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🥃 Aged Sipper</button>
+              <button type="button" id="presetBtn-spritz" onclick="applyPreset(50, 100, 25, 0, 75)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">☀️ Summer Spritz</button>
             </div>
             <button
               type="button"
@@ -357,12 +378,12 @@
             >›</button>
           </div>
 
-          <!-- 5 Sleek 5-Stop Stepped Sliders (None • Light • Medium • Strong • Intense) -->
+          <!-- 5 Sleek 5-Stop Stepped Sliders -->
           <div class="pt-2 border-t border-zinc-800/80 space-y-3">
             <!-- Sweetness -->
             <div>
               <div class="flex justify-between items-center text-xs mb-0.5">
-                <span class="font-medium text-zinc-200">🍯 Sweetness</span>
+                <span id="sliderLabel-sweet" class="font-medium text-zinc-200">🍯 Sweetness</span>
                 <span id="val-sweet" class="text-[11px] font-bold text-amber-400">Medium</span>
               </div>
               <div class="relative h-6 flex items-center">
@@ -383,7 +404,7 @@
             <!-- Acidity / Citrus -->
             <div>
               <div class="flex justify-between items-center text-xs mb-0.5">
-                <span class="font-medium text-zinc-200">🍋 Acidity / Citrus</span>
+                <span id="sliderLabel-acid" class="font-medium text-zinc-200">🍋 Acidity / Citrus</span>
                 <span id="val-acid" class="text-[11px] font-bold text-amber-400">Medium</span>
               </div>
               <div class="relative h-6 flex items-center">
@@ -404,7 +425,7 @@
             <!-- Bitterness -->
             <div>
               <div class="flex justify-between items-center text-xs mb-0.5">
-                <span class="font-medium text-zinc-200">🍊 Bitterness</span>
+                <span id="sliderLabel-bitter" class="font-medium text-zinc-200">🍊 Bitterness</span>
                 <span id="val-bitter" class="text-[11px] font-bold text-amber-400">Light</span>
               </div>
               <div class="relative h-6 flex items-center">
@@ -425,7 +446,7 @@
             <!-- Smokiness / Peat -->
             <div>
               <div class="flex justify-between items-center text-xs mb-0.5">
-                <span class="font-medium text-zinc-200">🔥 Smokiness / Peat</span>
+                <span id="sliderLabel-smoke" class="font-medium text-zinc-200">🔥 Smokiness / Peat</span>
                 <span id="val-smoke" class="text-[11px] font-bold text-amber-400">None</span>
               </div>
               <div class="relative h-6 flex items-center">
@@ -446,7 +467,7 @@
             <!-- Herbal & Botanical -->
             <div>
               <div class="flex justify-between items-center text-xs mb-0.5">
-                <span class="font-medium text-zinc-200">🌿 Herbal &amp; Botanical</span>
+                <span id="sliderLabel-herbal" class="font-medium text-zinc-200">🌿 Herbal &amp; Botanical</span>
                 <span id="val-herbal" class="text-[11px] font-bold text-amber-400">Medium</span>
               </div>
               <div class="relative h-6 flex items-center">
@@ -466,11 +487,11 @@
 
             <!-- Subtle End-to-End Scale Anchor Hint -->
             <div class="flex justify-between text-[10px] text-zinc-500 font-medium px-0.5 pt-0.5 select-none">
-              <span>None</span>
-              <span>Light</span>
-              <span>Medium</span>
-              <span>Strong</span>
-              <span>Intense</span>
+              <span id="anchor-0">None</span>
+              <span id="anchor-25">Light</span>
+              <span id="anchor-50">Medium</span>
+              <span id="anchor-75">Strong</span>
+              <span id="anchor-100">Intense</span>
             </div>
           </div>
         </div>
@@ -482,7 +503,7 @@
             class="cursor-pointer px-4 py-3 flex items-center justify-between gap-2 hover:bg-zinc-900 transition"
           >
             <div class="flex items-center gap-2 min-w-0">
-              <span class="text-xs font-bold text-zinc-200 truncate">📒 Rated &amp; Saved Drinks</span>
+              <span id="historyDrawerTitle" class="text-xs font-bold text-zinc-200 truncate">📒 Rated &amp; Saved Drinks</span>
               <span id="historyCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-amber-400 font-extrabold shrink-0">0</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -493,7 +514,7 @@
 
           <div id="historyDrawerBody" class="hidden px-4 pb-3.5 pt-1 border-t border-zinc-800/70 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] text-zinc-400">Your ratings automatically refine recommendations.</span>
+              <span id="historyDrawerHint" class="text-[10px] text-zinc-400">Your ratings automatically refine recommendations.</span>
               <button
                 type="button"
                 id="historyResetBtn"
@@ -509,6 +530,7 @@
 
         <button
           type="button"
+          id="ctaDiscoverBtn"
           onclick="switchTab('discover')"
           class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-zinc-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 active:scale-[0.99] transition"
         >
@@ -552,14 +574,14 @@
           </button>
         </div>
 
-        <!-- Compact Active Filter Chips Bar (Visible when drawer is collapsed and filters are active) -->
+        <!-- Compact Active Filter Chips Bar -->
         <div id="activeFilterChipsBar" class="hidden flex items-center gap-1.5 flex-wrap"></div>
 
         <!-- Collapsible Filters Drawer -->
         <div id="discoverFilterDrawer" class="hidden bg-zinc-900/95 border border-zinc-800 rounded-2xl p-3.5 space-y-3 shadow-xl">
           <!-- Format Switcher -->
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Drink Format</span>
+            <span id="filterFormatLabel" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Drink Format</span>
             <div class="bg-zinc-950 p-1 rounded-xl border border-zinc-800 grid grid-cols-3 gap-1 text-[11px] font-semibold">
               <button type="button" id="cat-all" onclick="setCategoryFilter('all')" class="py-1.5 px-1 rounded-lg bg-amber-500 text-zinc-950 font-bold transition">All (15)</button>
               <button type="button" id="cat-neat" onclick="setCategoryFilter('neat')" class="py-1.5 px-1 rounded-lg text-zinc-400 hover:text-white transition">🥃 Neat Spirits</button>
@@ -567,9 +589,9 @@
             </div>
           </div>
 
-          <!-- Spirit / Base Filter Row with Desktop Scroll Arrows -->
+          <!-- Spirit / Base Filter Row -->
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Spirit / Base</span>
+            <span id="filterBaseLabel" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Spirit / Base</span>
             <div class="flex items-center gap-1.5 w-full">
               <button
                 type="button"
@@ -583,14 +605,14 @@
                 onscroll="updateScrollArrows('spiritPills')"
                 class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
               >
-                <button type="button" data-spirit="all" onclick="setSpiritFilter('all')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All Bases</button>
-                <button type="button" data-spirit="Whisky" onclick="setSpiritFilter('Whisky')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🥃 Whisky</button>
-                <button type="button" data-spirit="Rum" onclick="setSpiritFilter('Rum')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🏴‍☠️ Rum</button>
-                <button type="button" data-spirit="Agave" onclick="setSpiritFilter('Agave')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌵 Tequila/Mezcal</button>
-                <button type="button" data-spirit="Gin" onclick="setSpiritFilter('Gin')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌿 Gin</button>
-                <button type="button" data-spirit="Vodka" onclick="setSpiritFilter('Vodka')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">❄️ Vodka</button>
-                <button type="button" data-spirit="Greek" onclick="setSpiritFilter('Greek')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🍇 Tsipouro</button>
-                <button type="button" data-spirit="Zero-Proof Botanical" onclick="setSpiritFilter('Zero-Proof Botanical')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌱 Zero-Proof Botanical</button>
+                <button type="button" id="spBtn-all" data-spirit="all" onclick="setSpiritFilter('all')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All Bases</button>
+                <button type="button" id="spBtn-Whisky" data-spirit="Whisky" onclick="setSpiritFilter('Whisky')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🥃 Whisky</button>
+                <button type="button" id="spBtn-Rum" data-spirit="Rum" onclick="setSpiritFilter('Rum')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🏴‍☠️ Rum</button>
+                <button type="button" id="spBtn-Agave" data-spirit="Agave" onclick="setSpiritFilter('Agave')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌵 Tequila/Mezcal</button>
+                <button type="button" id="spBtn-Gin" data-spirit="Gin" onclick="setSpiritFilter('Gin')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌿 Gin</button>
+                <button type="button" id="spBtn-Vodka" data-spirit="Vodka" onclick="setSpiritFilter('Vodka')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">❄️ Vodka</button>
+                <button type="button" id="spBtn-Greek" data-spirit="Greek" onclick="setSpiritFilter('Greek')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🍇 Tsipouro</button>
+                <button type="button" id="spBtn-Zero" data-spirit="Zero-Proof Botanical" onclick="setSpiritFilter('Zero-Proof Botanical')" class="spirit-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌱 Zero-Proof Botanical</button>
               </div>
               <button
                 type="button"
@@ -602,9 +624,9 @@
             </div>
           </div>
 
-          <!-- Alcohol Strength (ABV) Row with Desktop Scroll Arrows -->
+          <!-- Alcohol Strength (ABV) Row -->
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Alcohol Strength (ABV)</span>
+            <span id="filterAbvLabel" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Alcohol Strength (ABV)</span>
             <div class="flex items-center gap-1.5 w-full">
               <button
                 type="button"
@@ -618,11 +640,11 @@
                 onscroll="updateScrollArrows('abvPills')"
                 class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
               >
-                <button type="button" data-abv="all" onclick="setAbvFilter('all')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All ABV</button>
-                <button type="button" data-abv="zero" onclick="setAbvFilter('zero')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🚫 Alcohol-Free 0%</button>
-                <button type="button" data-abv="light" onclick="setAbvFilter('light')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🍃 Light (&lt;22%)</button>
-                <button type="button" data-abv="medium" onclick="setAbvFilter('medium')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">⚖️ Medium (22–39%)</button>
-                <button type="button" data-abv="high" onclick="setAbvFilter('high')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🔥 High (40%+)</button>
+                <button type="button" id="abvBtn-all" data-abv="all" onclick="setAbvFilter('all')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All ABV</button>
+                <button type="button" id="abvBtn-zero" data-abv="zero" onclick="setAbvFilter('zero')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🚫 Alcohol-Free 0%</button>
+                <button type="button" id="abvBtn-light" data-abv="light" onclick="setAbvFilter('light')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🍃 Light (&lt;22%)</button>
+                <button type="button" id="abvBtn-medium" data-abv="medium" onclick="setAbvFilter('medium')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">⚖️ Medium (22–39%)</button>
+                <button type="button" id="abvBtn-high" data-abv="high" onclick="setAbvFilter('high')" class="abv-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🔥 High (40%+)</button>
               </div>
               <button
                 type="button"
@@ -634,9 +656,9 @@
             </div>
           </div>
 
-          <!-- Occasion & Mood Row with Desktop Scroll Arrows -->
+          <!-- Occasion & Mood Row -->
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Occasion &amp; Mood</span>
+            <span id="filterOccasionLabel" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Occasion &amp; Mood</span>
             <div class="flex items-center gap-1.5 w-full">
               <button
                 type="button"
@@ -650,11 +672,11 @@
                 onscroll="updateScrollArrows('occasionPills')"
                 class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
               >
-                <button type="button" data-occasion="all" onclick="setOccasionFilter('all')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All Occasions</button>
-                <button type="button" data-occasion="summer" onclick="setOccasionFilter('summer')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">☀️ Summer &amp; Refreshing</button>
-                <button type="button" data-occasion="aperitivo" onclick="setOccasionFilter('aperitivo')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌅 Aperitivo</button>
-                <button type="button" data-occasion="sipper" onclick="setOccasionFilter('sipper')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🥃 After-Dinner Sipper</button>
-                <button type="button" data-occasion="bold" onclick="setOccasionFilter('bold')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌙 Bold &amp; Night Out</button>
+                <button type="button" id="occBtn-all" data-occasion="all" onclick="setOccasionFilter('all')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40">All Occasions</button>
+                <button type="button" id="occBtn-summer" data-occasion="summer" onclick="setOccasionFilter('summer')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">☀️ Summer &amp; Refreshing</button>
+                <button type="button" id="occBtn-aperitivo" data-occasion="aperitivo" onclick="setOccasionFilter('aperitivo')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌅 Aperitivo</button>
+                <button type="button" id="occBtn-sipper" data-occasion="sipper" onclick="setOccasionFilter('sipper')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🥃 After-Dinner Sipper</button>
+                <button type="button" id="occBtn-bold" data-occasion="bold" onclick="setOccasionFilter('bold')" class="occasion-pill shrink-0 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-zinc-950 text-zinc-400 border border-zinc-800">🌙 Bold &amp; Night Out</button>
               </div>
               <button
                 type="button"
@@ -679,6 +701,7 @@
             <div class="flex items-center gap-2">
               <button
                 type="button"
+                id="filterDrawerResetBtn"
                 onclick="resetAllDiscoverFilters()"
                 class="px-2.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-zinc-300 transition"
               >
@@ -686,6 +709,7 @@
               </button>
               <button
                 type="button"
+                id="filterDrawerDoneBtn"
                 onclick="toggleFilterDrawer(false)"
                 class="px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 text-[11px] font-extrabold transition"
               >
@@ -708,18 +732,18 @@
           </button>
         </div>
 
-        <!-- One-Line Helper Note: % Match vs Est. ★ vs Your Rating ★ -->
+        <!-- One-Line Helper Note -->
         <div onclick="toggleGuideModal(true)" class="cursor-pointer bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[10px] text-zinc-400 transition">
-          <span>
+          <span id="discoverHelperLine">
             <strong class="text-emerald-400">% Match</strong> = flavor fit • <strong class="text-amber-400">Est. ★</strong> = pre-order score • <strong class="text-sky-400">Rate ★</strong> = trains profile
           </span>
           <span class="text-amber-300 font-bold shrink-0">?</span>
         </div>
 
-        <!-- #1 Top Pick Hero Card (Immediately visible above the fold!) -->
+        <!-- #1 Top Pick Hero Card -->
         <div id="topMatchContainer"></div>
 
-        <!-- Ranked List of All Remaining Drinks (Full Details Always Visible) -->
+        <!-- Ranked List of All Remaining Drinks -->
         <div id="recommendationsList" class="space-y-3"></div>
       </section>
 
@@ -727,7 +751,7 @@
       <section id="tab-predictor" class="p-5 space-y-4 hidden">
         <!-- Drink Selector Dropdown -->
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5">
-          <label for="predictorDrinkSelect" class="text-[11px] uppercase tracking-wider font-bold text-amber-400 block mb-1.5">
+          <label id="predictorSelectLabel" for="predictorDrinkSelect" class="text-[11px] uppercase tracking-wider font-bold text-amber-400 block mb-1.5">
             Pick Any Drink to Check Your Match
           </label>
           <select
@@ -737,9 +761,9 @@
           ></select>
         </div>
 
-        <!-- One-Line Helper Note: Predicted ★ vs % Match vs Your Rating ★ -->
+        <!-- One-Line Helper Note -->
         <div onclick="toggleGuideModal(true)" class="cursor-pointer bg-zinc-900/75 hover:bg-zinc-900 border border-zinc-800/90 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[10px] text-zinc-400 transition">
-          <span>
+          <span id="predictorHelperLine">
             <strong class="text-amber-400">Predicted ★</strong> = forecast (shifts with ice/twist) • <strong class="text-emerald-400">% Match</strong> = flavor fit • <strong class="text-sky-400">Your ★</strong> = updates profile
           </span>
           <span class="text-amber-300 font-bold shrink-0">?</span>
@@ -764,7 +788,7 @@
               <p id="predDrinkMeta" class="text-[11px] text-zinc-400 mt-0.5">Base: Whisky • 43% ABV</p>
             </div>
             <div class="text-right bg-zinc-950/80 border border-zinc-800 px-3 py-2 rounded-xl shrink-0">
-              <div class="text-[10px] text-zinc-400 uppercase font-semibold">Predicted Score</div>
+              <div id="predScoreBoxLabel" class="text-[10px] text-zinc-400 uppercase font-semibold">Predicted Score</div>
               <div class="flex items-baseline justify-end gap-1">
                 <span id="predStarScore" class="text-2xl font-black text-amber-400">4.8</span>
                 <span class="text-xs text-zinc-400">/ 5.0 ★</span>
@@ -773,7 +797,7 @@
             </div>
           </div>
 
-          <!-- Honest Verdict + Smart Alternative Suggestion for Low Scores -->
+          <!-- Honest Verdict + Smart Alternative Suggestion -->
           <div id="predVerdictContainer" class="mt-3 bg-zinc-950/75 border border-zinc-800/90 rounded-xl p-3 space-y-2">
             <p id="predVerdictText" class="text-xs text-zinc-200 leading-relaxed"></p>
             <button
@@ -786,7 +810,7 @@
           <!-- User Rating Logger & Comparison -->
           <div class="mt-3 bg-zinc-950/90 border border-zinc-800 rounded-xl p-3">
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold text-white">✍️ Tried It? Rate Your Experience (1–5 ★)</span>
+              <span id="predRatePrompt" class="text-[11px] font-bold text-white">✍️ Tried It? Rate Your Experience (1–5 ★)</span>
               <span id="predUserRatingBadge" class="text-[10px] font-semibold text-zinc-400">Not rated yet</span>
             </div>
             <div class="flex items-center justify-between gap-2">
@@ -801,10 +825,10 @@
         <!-- "What-If" Serving Style Simulator -->
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">🧊 "What-If" Serving Style Simulator</span>
+            <span id="serveSimTitle" class="text-xs font-bold text-white">🧊 "What-If" Serving Style Simulator</span>
             <span id="serveDeltaBadge" class="text-[11px] font-bold text-amber-400">Standard Serve</span>
           </div>
-          <p class="text-[11px] text-zinc-400">See how ice dilution or a citrus twist changes your match score:</p>
+          <p id="serveSimSubtitle" class="text-[11px] text-zinc-400">See how ice dilution or a citrus twist changes your match score:</p>
           <div class="grid grid-cols-2 gap-1.5 text-xs">
             <button type="button" onclick="setServeMode('neat')" id="serve-neat" class="serve-btn py-2 px-2.5 rounded-xl border border-amber-500 bg-amber-500/15 text-amber-300 font-semibold text-left">🥃 Neat / Straight</button>
             <button type="button" onclick="setServeMode('rocks')" id="serve-rocks" class="serve-btn py-2 px-2.5 rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-400 font-semibold text-left">🧊 On the Rocks</button>
@@ -816,12 +840,12 @@
         <!-- Dual SVG Radar Comparison -->
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-white">Why This Fits Your Taste</span>
+            <span id="compareRadarTitle" class="text-xs font-bold text-white">Why This Fits Your Taste</span>
             <div class="flex items-center gap-3 text-[10px]">
               <span id="compareUserLegend" class="flex items-center gap-1 text-amber-400 font-semibold">
                 <span class="w-2 h-2 rounded-full bg-amber-400"></span> Your Profile
               </span>
-              <span class="flex items-center gap-1 text-sky-400 font-semibold">
+              <span id="compareDrinkLegend" class="flex items-center gap-1 text-sky-400 font-semibold">
                 <span class="w-2 h-2 rounded-full bg-sky-400"></span> Drink Profile
               </span>
             </div>
@@ -833,7 +857,7 @@
 
         <!-- Flavor-by-Flavor Breakdown -->
         <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2.5">
-          <h3 class="text-xs font-bold text-white">🔍 Flavor-by-Flavor Breakdown</h3>
+          <h3 id="breakdownHeading" class="text-xs font-bold text-white">🔍 Flavor-by-Flavor Breakdown</h3>
           <div id="attributionBars" class="space-y-2.5"></div>
         </div>
       </section>
@@ -847,248 +871,679 @@
     <nav class="absolute bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur border-t border-zinc-800 px-6 py-2.5 grid grid-cols-3 gap-2 z-20">
       <button type="button" onclick="switchTab('dna')" id="nav-dna" class="flex flex-col items-center gap-0.5 text-amber-400">
         <span class="text-base">🧬</span>
-        <span class="text-[11px] font-bold">1. Taste Profile</span>
+        <span id="navLabel-dna" class="text-[11px] font-bold">1. Taste Profile</span>
       </button>
       <button type="button" onclick="switchTab('discover')" id="nav-discover" class="flex flex-col items-center gap-0.5 text-zinc-500 hover:text-zinc-300">
         <span class="text-base">🧭</span>
-        <span class="text-[11px] font-bold">2. Discover</span>
+        <span id="navLabel-discover" class="text-[11px] font-bold">2. Discover</span>
       </button>
       <button type="button" onclick="switchTab('predictor')" id="nav-predictor" class="flex flex-col items-center gap-0.5 text-zinc-500 hover:text-zinc-300">
         <span class="text-base">🔮</span>
-        <span class="text-[11px] font-bold">3. Taste Predictor</span>
+        <span id="navLabel-predictor" class="text-[11px] font-bold">3. Taste Predictor</span>
       </button>
     </nav>
 
   </div>
 
   <script>
-    // Occasion metadata for clean badges and search matching
-    const OCCASION_META = {
-      summer: {
-        label: '☀️ Summer & Refreshing',
-        shortLabel: '☀️ Summer',
-        badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+    // Full Bilingual Dictionary (English & Greek)
+    const I18N = {
+      en: {
+        headerSubtitle: 'Personal Spirit & Cocktail Matcher',
+        guideBtn: 'Guide',
+        guideTitle: 'How Scores & Stars Work',
+        guideIntro: 'YourDrinksPalate uses three clear numbers so you always know how well a drink fits before and after ordering:',
+        guideCard1Title: '% Match • Flavor Similarity',
+        guideCard1Body: "Shows how closely a drink's 5 flavor notes (Sweet, Acidity, Bitterness, Smoke, Herbal) align with your Taste Profile.",
+        guideCard2Title: 'Predicted ★ • Estimated Enjoyment',
+        guideCard2Body: 'Your personal enjoyment forecast before ordering. In <strong>Taste Predictor</strong>, it updates live when you test serving styles like Ice, Water, or a Citrus Twist.',
+        guideCard3Title: 'Your Rating ★ • Trains Your Profile',
+        guideCard3Badge: '1–5 ★ Log',
+        guideCard3Body: 'The rating you give after tasting a drink. Giving <strong>4–5★</strong> automatically boosts those flavors in your profile; <strong>1–2★</strong> dials them down.',
+        guideGotIt: 'Got It',
+
+        navDna: '1. Taste Profile',
+        navDiscover: '2. Discover',
+        navPredictor: '3. Taste Predictor',
+
+        quizTitle: '✨ Quick Taste Quiz',
+        quizHide: 'Hide',
+        quizStepOf: (step) => `Step ${step} of 3`,
+        quiz3Applied: '✓ 3/3 Applied',
+        quizCollapsedApplied: (n) => `✓ ${n}/3 Applied • Retake`,
+        quizCollapsedOpen: 'Open Quiz',
+        quizBack: '← Back',
+        quizNext: 'Next →',
+        quizDone: 'Done ✓',
+        quizQ1: '1. How do you take your morning cup?',
+        qLatte: '🥛 Sweet & creamy',
+        qEspresso: '☕ Black espresso',
+        qCampfire: '🔥 Dark smoky roast',
+        quizQ2: '2. Pick a favorite snack flavor:',
+        qFruit: '🍯 Fruit & honey',
+        qDarkChoco: '🍫 Dark chocolate',
+        qBbq: '🍖 Smoked BBQ',
+        quizQ3: '3. Which fresh note appeals most?',
+        qGrapefruit: '🍋 Tart grapefruit',
+        qOrange: '🍊 Sweet orange',
+        qHerbs: '🌿 Fresh herbs',
+
+        profileCardTitle: 'Your Taste Profile',
+        profileCardSubtitle: 'Slide each flavor across 5 levels',
+        resetBtn: 'Reset',
+        legendBase: 'Base Settings',
+        legendLearned: 'Learned From Ratings',
+        learningHeader: '✨ Updated From Your Ratings',
+
+        presetPeat: '🔥 Peat & Bitter',
+        presetCitrus: '🍋 Citrus & Sweet',
+        presetBotanical: '🌿 Botanical Fresh',
+        presetAged: '🥃 Aged Sipper',
+        presetSpritz: '☀️ Summer Spritz',
+
+        sliderSweet: '🍯 Sweetness',
+        sliderAcid: '🍋 Acidity / Citrus',
+        sliderBitter: '🍊 Bitterness',
+        sliderSmoke: '🔥 Smokiness / Peat',
+        sliderHerbal: '🌿 Herbal & Botanical',
+
+        levels: {
+          0: 'None',
+          25: 'Light',
+          50: 'Medium',
+          75: 'Strong',
+          100: 'Intense'
+        },
+        traits: {
+          sweet: 'Sweet',
+          acid: 'Citrus',
+          bitter: 'Bitter',
+          smoke: 'Smoky',
+          herbal: 'Botanical'
+        },
+        radarAxes: {
+          sweet: 'Sweet',
+          acid: 'Acidity',
+          bitter: 'Bitter',
+          smoke: 'Smoke',
+          herbal: 'Herbal'
+        },
+        flavorNames: {
+          sweet: 'Sweetness',
+          acid: 'Acidity / Citrus',
+          bitter: 'Bitterness',
+          smoke: 'Smokiness',
+          herbal: 'Herbal notes'
+        },
+
+        historyTitle: '📒 Rated & Saved Drinks',
+        historySummary: (r, f) => `${r} rated • ${f} saved`,
+        historyHint: 'Your ratings automatically refine recommendations.',
+        historyClearAll: 'Clear All',
+        historyEmpty: 'No drinks saved or rated yet. Tap <span class="text-rose-400 font-bold">♡</span> or <span class="text-amber-400 font-bold">★</span> on any drink in <strong>Discover</strong>.',
+        ctaDiscover: 'See My Personalized Drinks →',
+
+        searchPlaceholder: 'Search drink, ingredient, spirit...',
+        filtersLabel: 'Filters',
+        filtersCount: (n) => `Filters (${n})`,
+        filterFormat: 'Drink Format',
+        catAll: 'All (15)',
+        catNeat: '🥃 Neat Spirits',
+        catCocktail: '🍸 Cocktails',
+        filterBase: 'Spirit / Base',
+        spAll: 'All Bases',
+        spWhisky: '🥃 Whisky',
+        spRum: '🏴‍☠️ Rum',
+        spAgave: '🌵 Tequila/Mezcal',
+        spGin: '🌿 Gin',
+        spVodka: '❄️ Vodka',
+        spGreek: '🍇 Tsipouro',
+        spZero: '🌱 Zero-Proof Botanical',
+        filterAbv: 'Alcohol Strength (ABV)',
+        abvAll: 'All ABV',
+        abvZero: '🚫 Alcohol-Free 0%',
+        abvLight: '🍃 Light (<22%)',
+        abvMedium: '⚖️ Medium (22–39%)',
+        abvHigh: '🔥 High (40%+)',
+        filterOccasion: 'Occasion & Mood',
+        occAll: 'All Occasions',
+        occSummer: '☀️ Summer & Refreshing',
+        occAperitivo: '🌅 Aperitivo',
+        occSipper: '🥃 After-Dinner Sipper',
+        occBold: '🌙 Bold & Night Out',
+        savedOnly: (isOn, count) => `${isOn ? '♥' : '♡'} Saved Only (${count})`,
+        doneBtn: 'Done',
+        showingCount: (shown, total) => `Showing ${shown} of ${total} drinks`,
+        clearAllFilters: 'Clear all filters',
+        discoverHelper: '<strong class="text-emerald-400">% Match</strong> = flavor fit • <strong class="text-amber-400">Est. ★</strong> = pre-order score • <strong class="text-sky-400">Rate ★</strong> = trains profile',
+        emptyTitle: 'No drinks match your current search or filters.',
+        emptyBody: 'Try clearing a filter or searching by ingredient, spirit, or mood.',
+        emptyBtn: 'Reset All Filters',
+
+        topPickBadge: '★ #1 Top Pick',
+        youRatedBadge: (r) => `You: ${r}★`,
+        matchSuffix: '% Match',
+        estPrefix: 'Est.',
+        basePrefix: 'Base:',
+        ingredientsPrefix: '🧪 Ingredients:',
+        ratePrefix: 'Rate:',
+        predictServeBtn: 'Predict & Serve',
+        zeroAbvPill: '0% Alcohol-Free',
+
+        predictorSelectLabel: 'Pick Any Drink to Check Your Match',
+        predictorHelper: '<strong class="text-amber-400">Predicted ★</strong> = forecast (shifts with ice/twist) • <strong class="text-emerald-400">% Match</strong> = flavor fit • <strong class="text-sky-400">Your ★</strong> = updates profile',
+        saveHeart: '♡ Save',
+        savedHeart: '♥ Saved',
+        predictedScoreLabel: 'Predicted Score',
+        tasteMatchSuffix: '% Taste Match',
+        triedItPrompt: '✍️ Tried It? Rate Your Experience (1–5 ★)',
+        notRatedYet: 'Not rated yet',
+        yourRatingBadge: (r) => `Your Rating: ${r}.0 ★`,
+        tapStarHint: 'Tap ★ to update your profile',
+        spotOnPred: 'Spot-on prediction!',
+        higherPred: (d) => `+${d}★ higher than predicted`,
+        lowerPred: (d) => `${d}★ lower than predicted`,
+
+        serveSimTitle: '🧊 "What-If" Serving Style Simulator',
+        serveSimSubtitle: 'See how ice dilution or a citrus twist changes your match score:',
+        serveStandard: 'Standard Serve',
+        serveBoost: (d) => `+${d} ★ Rating Boost!`,
+        serveDrop: (d) => `${d} ★ Rating Drop`,
+        serveNeutral: '0.0 ★ Neutral Shift',
+        serveNeat: '🥃 Neat / Straight',
+        serveRocks: '🧊 On the Rocks',
+        serveTwist: '🍋 + Citrus Twist',
+        serveWater: '💧 Splash of Water',
+
+        verdictHigh: (name) => `Great match for you: ${name} lines up closely with the flavors you enjoy most.`,
+        verdictMid: 'Decent fit: Most notes match your profile, though one or two flavors stand out stronger than usual. Try testing a serving style below.',
+        verdictLow: (name, stars) => `Probably not your style (${stars}★): The key flavors in ${name} are quite far from your Taste Profile.`,
+        tryInsteadBtn: (icon, name, stars, match) => `👉 Try ${icon} ${name} instead (${stars}★ • ${match}% match)`,
+
+        compareRadarTitle: 'Why This Fits Your Taste',
+        yourProfileLegend: 'Your Profile',
+        yourUpdatedLegend: 'Your Updated Profile',
+        drinkProfileLegend: 'Drink Profile',
+        breakdownHeading: '🔍 Flavor-by-Flavor Breakdown',
+        youVsDrink: (u, d) => `(You: ${u} • Drink: ${d})`,
+        tierSpotOn: 'Spot-on match',
+        tierClose: 'Close fit',
+        tierNoticeable: 'Noticeable difference',
+        tierBig: 'Big difference',
+
+        boostedVerb: 'boosted',
+        loweredVerb: 'lowered',
+        learnFromRate: (stars, name, changes) => `Because you rated ${stars}★ on ${name}, we ${changes} in your profile.`,
+        learnFromSave: (name, changes) => `Because you saved ${name} to favorites, we ${changes} in your profile.`,
+        learnFromHistory: (changes) => `Based on your saved & rated drinks, we ${changes} in your profile.`,
+        toastResetFlavors: 'Flavors reset to default (Smoke: None)',
+        toastQuizSaved: 'Taste Quiz saved! Tap "Quick Taste Quiz" anytime to edit.',
+        toastQuizDone: 'Quiz complete! Your flavor sliders are updated.',
+        toastSaved: (name) => `Saved ${name} to favorites!`,
+        toastRemoved: (name) => `Removed ${name} from saved drinks.`,
+        toastClearedRating: (name) => `Cleared rating for ${name}`,
+        toastRated: (name, stars) => `Rated ${name} ${stars}★ — your recommendations updated!`,
+        toastHistoryCleared: 'Saved & rated history cleared',
+
+        categoryLabels: {
+          neat: 'Neat Spirit',
+          cocktail: 'Craft Cocktail',
+          'alcohol-free': 'Alcohol-Free (0%)'
+        },
+        baseLabels: {
+          Whisky: 'Whisky',
+          Rum: 'Rum',
+          Agave: 'Tequila / Mezcal',
+          Gin: 'Gin',
+          Vodka: 'Vodka',
+          Greek: 'Tsipouro',
+          'Zero-Proof Botanical': 'Zero-Proof Botanical'
+        },
+        occasions: {
+          summer: { label: '☀️ Summer & Refreshing', shortLabel: '☀️ Summer' },
+          aperitivo: { label: '🌅 Aperitivo', shortLabel: '🌅 Aperitivo' },
+          sipper: { label: '🥃 After-Dinner Sipper', shortLabel: '🥃 After-Dinner' },
+          bold: { label: '🌙 Bold & Night Out', shortLabel: '🌙 Bold & Night Out' }
+        }
       },
-      aperitivo: {
-        label: '🌅 Aperitivo',
-        shortLabel: '🌅 Aperitivo',
-        badgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/30'
-      },
-      sipper: {
-        label: '🥃 After-Dinner Sipper',
-        shortLabel: '🥃 After-Dinner',
-        badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-      },
-      bold: {
-        label: '🌙 Bold & Night Out',
-        shortLabel: '🌙 Bold & Night Out',
-        badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+
+      el: {
+        headerSubtitle: 'Προσωπικός Σύμβουλος Ποτών & Κοκτέιλ',
+        guideBtn: 'Οδηγός',
+        guideTitle: 'Πώς Λειτουργούν τα Σκορ & τα Αστέρια',
+        guideIntro: 'Το YourDrinksPalate χρησιμοποιεί τρεις ξεκάθαρους δείκτες για να ξέρεις πόσο σου ταιριάζει κάθε ποτό πριν και μετά την παραγγελία:',
+        guideCard1Title: '% Ταίριασμα • Γευστική Ομοιότητα',
+        guideCard1Body: 'Δείχνει πόσο κοντά βρίσκονται οι 5 γευστικές νότες ενός ποτού (Γλυκό, Οξύτητα, Πικράδα, Καπνός, Βότανα) στο Γευστικό σου Προφίλ.',
+        guideCard2Title: 'Πρόβλεψη ★ • Εκτίμηση Απόλαυσης',
+        guideCard2Body: 'Η εκτίμηση απόλαυσης πριν παραγγείλεις. Στην <strong>Πρόβλεψη Γεύσης</strong> ενημερώνεται ζωντανά όταν δοκιμάζεις πάγο, νερό ή φλούδα εσπεριδοειδών.',
+        guideCard3Title: 'Η Βαθμολογία σου ★ • Εκπαιδεύει το Προφίλ',
+        guideCard3Badge: 'Καταγραφή 1–5 ★',
+        guideCard3Body: 'Η βαθμολογία που βάζεις αφού δοκιμάσεις ένα ποτό. Με <strong>4–5★</strong> ενισχύονται αυτές οι γεύσεις στο προφίλ σου· με <strong>1–2★</strong> μειώνονται.',
+        guideGotIt: 'Το Κατάλαβα',
+
+        navDna: '1. Γευστικό Προφίλ',
+        navDiscover: '2. Ανακάλυψη',
+        navPredictor: '3. Πρόβλεψη Γεύσης',
+
+        quizTitle: '✨ Γρήγορο Κουίζ Γεύσεων',
+        quizHide: 'Απόκρυψη',
+        quizStepOf: (step) => `Βήμα ${step} από 3`,
+        quiz3Applied: '✓ 3/3 Εφαρμόστηκαν',
+        quizCollapsedApplied: (n) => `✓ ${n}/3 Εφαρμόστηκαν • Αλλαγή`,
+        quizCollapsedOpen: 'Άνοιγμα Κουίζ',
+        quizBack: '← Πίσω',
+        quizNext: 'Επόμενο →',
+        quizDone: 'Τέλος ✓',
+        quizQ1: '1. Πώς πίνεις τον πρωινό σου καφέ;',
+        qLatte: '🥛 Γλυκό & με γάλα',
+        qEspresso: '☕ Σκέτο εσπρέσο',
+        qCampfire: '🔥 Σκούρο καβούρδισμα',
+        quizQ2: '2. Διάλεξε αγαπημένη γεύση σνακ:',
+        qFruit: '🍯 Φρούτα & μέλι',
+        qDarkChoco: '🍫 Μαύρη σοκολάτα',
+        qBbq: '🍖 Καπνιστό BBQ',
+        quizQ3: '3. Ποια φρέσκια νότα σου αρέσει πιο πολύ;',
+        qGrapefruit: '🍋 Ξινό γκρέιπφρουτ',
+        qOrange: '🍊 Γλυκό πορτοκάλι',
+        qHerbs: '🌿 Φρέσκα βότανα',
+
+        profileCardTitle: 'Το Γευστικό σου Προφίλ',
+        profileCardSubtitle: 'Ρύθμισε κάθε γεύση σε 5 επίπεδα',
+        resetBtn: 'Επαναφορά',
+        legendBase: 'Βασικές Ρυθμίσεις',
+        legendLearned: 'Από Βαθμολογίες',
+        learningHeader: '✨ Ενημερώθηκε από τις Βαθμολογίες σου',
+
+        presetPeat: '🔥 Τύρφη & Πικρό',
+        presetCitrus: '🍋 Εσπεριδ. & Γλυκό',
+        presetBotanical: '🌿 Φρέσκο Βοτανικό',
+        presetAged: '🥃 Παλαιωμένο',
+        presetSpritz: '☀️ Καλοκαιρινό Spritz',
+
+        sliderSweet: '🍯 Γλυκύτητα',
+        sliderAcid: '🍋 Οξύτητα / Εσπεριδοειδή',
+        sliderBitter: '🍊 Πικράδα',
+        sliderSmoke: '🔥 Καπνίλα / Τύρφη',
+        sliderHerbal: '🌿 Βότανα & Αρωματικά',
+
+        levels: {
+          0: 'Καθόλου',
+          25: 'Ελαφρύ',
+          50: 'Μέτριο',
+          75: 'Έντονο',
+          100: 'Πολύ Έντονο'
+        },
+        traits: {
+          sweet: 'Γλυκό',
+          acid: 'Εσπεριδ.',
+          bitter: 'Πικρό',
+          smoke: 'Καπνιστό',
+          herbal: 'Βοτανικό'
+        },
+        radarAxes: {
+          sweet: 'Γλυκό',
+          acid: 'Οξύτητα',
+          bitter: 'Πικρό',
+          smoke: 'Καπνός',
+          herbal: 'Βότανα'
+        },
+        flavorNames: {
+          sweet: 'τη Γλυκύτητα',
+          acid: 'την Οξύτητα / Εσπεριδοειδή',
+          bitter: 'την Πικράδα',
+          smoke: 'την Καπνίλα',
+          herbal: 'τις Βοτανικές νότες'
+        },
+
+        historyTitle: '📒 Βαθμολογημένα & Αγαπημένα',
+        historySummary: (r, f) => `${r} βαθμολ. • ${f} αγαπημ.`,
+        historyHint: 'Οι βαθμολογίες σου βελτιώνουν αυτόματα τις προτάσεις.',
+        historyClearAll: 'Καθαρισμός',
+        historyEmpty: 'Δεν έχεις αποθηκεύσει ή βαθμολογήσει ποτά ακόμη. Πάτα <span class="text-rose-400 font-bold">♡</span> ή <span class="text-amber-400 font-bold">★</span> σε οποιοδήποτε ποτό στην <strong>Ανακάλυψη</strong>.',
+        ctaDiscover: 'Δες τις Προτάσεις μου →',
+
+        searchPlaceholder: 'Αναζήτηση ποτού, συστατικού, βάσης...',
+        filtersLabel: 'Φίλτρα',
+        filtersCount: (n) => `Φίλτρα (${n})`,
+        filterFormat: 'Είδος Ποτού',
+        catAll: 'Όλα (15)',
+        catNeat: '🥃 Σκέτα Ποτά',
+        catCocktail: '🍸 Κοκτέιλ',
+        filterBase: 'Βάση Ποτού',
+        spAll: 'Όλες οι Βάσεις',
+        spWhisky: '🥃 Ουίσκι',
+        spRum: '🏴‍☠️ Ρούμι',
+        spAgave: '🌵 Τεκίλα/Μεσκάλ',
+        spGin: '🌿 Τζιν',
+        spVodka: '❄️ Βότκα',
+        spGreek: '🍇 Τσίπουρο',
+        spZero: '🌱 Βοτανικό 0%',
+        filterAbv: 'Ένταση Αλκοόλ (ABV)',
+        abvAll: 'Όλα τα ABV',
+        abvZero: '🚫 Χωρίς Αλκοόλ 0%',
+        abvLight: '🍃 Ελαφρύ (<22%)',
+        abvMedium: '⚖️ Μέτριο (22–39%)',
+        abvHigh: '🔥 Δυνατό (40%+)',
+        filterOccasion: 'Περίσταση & Διάθεση',
+        occAll: 'Όλες οι Περιστάσεις',
+        occSummer: '☀️ Καλοκαιρινό & Δροσιστικό',
+        occAperitivo: '🌅 Aperitivo',
+        occSipper: '🥃 Χωνευτικό / Μετά το Φαγητό',
+        occBold: '🌙 Έντονο & Βραδινό',
+        savedOnly: (isOn, count) => `${isOn ? '♥' : '♡'} Μόνο Αγαπημένα (${count})`,
+        doneBtn: 'Έτοιμο',
+        showingCount: (shown, total) => `Εμφανίζονται ${shown} από ${total} ποτά`,
+        clearAllFilters: 'Καθαρισμός φίλτρων',
+        discoverHelper: '<strong class="text-emerald-400">% Ταίριασμα</strong> = γεύση • <strong class="text-amber-400">Εκτ. ★</strong> = πρόβλεψη • <strong class="text-sky-400">Βαθμ. ★</strong> = εκπαίδευση',
+        emptyTitle: 'Δεν βρέθηκαν ποτά με αυτά τα φίλτρα ή την αναζήτηση.',
+        emptyBody: 'Δοκίμασε να αφαιρέσεις κάποιο φίλτρο ή αναζήτησε συστατικό ή βάση.',
+        emptyBtn: 'Επαναφορά Φίλτρων',
+
+        topPickBadge: '★ #1 Κορυφαία Επιλογή',
+        youRatedBadge: (r) => `Εσύ: ${r}★`,
+        matchSuffix: '% Ταίριασμα',
+        estPrefix: 'Εκτ.',
+        basePrefix: 'Βάση:',
+        ingredientsPrefix: '🧪 Συστατικά:',
+        ratePrefix: 'Βαθμ.:',
+        predictServeBtn: 'Πρόβλεψη & Σερβίρισμα',
+        zeroAbvPill: '0% Χωρίς Αλκοόλ',
+
+        predictorSelectLabel: 'Διάλεξε Ποτό για Πρόβλεψη Ταιριάσματος',
+        predictorHelper: '<strong class="text-amber-400">Πρόβλεψη ★</strong> = εκτίμηση (αλλάζει με πάγο/φλούδα) • <strong class="text-emerald-400">% Ταίριασμα</strong> • <strong class="text-sky-400">Βαθμ. ★</strong>',
+        saveHeart: '♡ Αποθήκευση',
+        savedHeart: '♥ Αγαπημένο',
+        predictedScoreLabel: 'Πρόβλεψη Σκορ',
+        tasteMatchSuffix: '% Ταίριασμα Γεύσης',
+        triedItPrompt: '✍️ Το Δοκίμασες; Βαθμολόγησέ το (1–5 ★)',
+        notRatedYet: 'Χωρίς βαθμολογία',
+        yourRatingBadge: (r) => `Η Βαθμολογία σου: ${r}.0 ★`,
+        tapStarHint: 'Πάτα ★ για ενημέρωση προφίλ',
+        spotOnPred: 'Ακριβής πρόβλεψη!',
+        higherPred: (d) => `+${d}★ υψηλότερα από την πρόβλεψη`,
+        lowerPred: (d) => `${d}★ χαμηλότερα από την πρόβλεψη`,
+
+        serveSimTitle: '🧊 Προσομοιωτής Σερβιρίσματος "What-If"',
+        serveSimSubtitle: 'Δες πώς ο πάγος ή μια φλούδα εσπεριδοειδών αλλάζουν το σκορ σου:',
+        serveStandard: 'Κλασικό Σερβίρισμα',
+        serveBoost: (d) => `+${d} ★ Άνοδος Σκορ!`,
+        serveDrop: (d) => `${d} ★ Πτώση Σκορ`,
+        serveNeutral: '0.0 ★ Ουδέτερη Αλλαγή',
+        serveNeat: '🥃 Σκέτο',
+        serveRocks: '🧊 Με Πάγο',
+        serveTwist: '🍋 + Φλούδα Εσπεριδ.',
+        serveWater: '💧 Σταγόνα Νερό',
+
+        verdictHigh: (name) => `Εξαιρετικό ταίριασμα: Το ${name} ευθυγραμμίζεται απόλυτα με τις γεύσεις που προτιμάς.`,
+        verdictMid: 'Καλό ταίριασμα: Οι περισσότερες νότες ταιριάζουν στο προφίλ σου, αν και 1–2 γεύσεις ξεχωρίζουν πιο έντονα. Δοκίμασε διαφορετικό σερβίρισμα παρακάτω.',
+        verdictLow: (name, stars) => `Μάλλον δεν είναι του γούστου σου (${stars}★): Οι βασικές γεύσεις στο ${name} απέχουν αρκετά από το Γευστικό σου Προφίλ.`,
+        tryInsteadBtn: (icon, name, stars, match) => `👉 Δοκίμασε ${icon} ${name} (${stars}★ • ${match}% ταίριασμα)`,
+
+        compareRadarTitle: 'Γιατί Ταιριάζει στη Γεύση σου',
+        yourProfileLegend: 'Το Προφίλ σου',
+        yourUpdatedLegend: 'Ενημερωμένο Προφίλ',
+        drinkProfileLegend: 'Προφίλ Ποτού',
+        breakdownHeading: '🔍 Ανάλυση Ανά Γεύση',
+        youVsDrink: (u, d) => `(Εσύ: ${u} • Ποτό: ${d})`,
+        tierSpotOn: 'Απόλυτο ταίριασμα',
+        tierClose: 'Πολύ κοντά',
+        tierNoticeable: 'Αισθητή διαφορά',
+        tierBig: 'Μεγάλη διαφορά',
+
+        boostedVerb: 'ανεβάσαμε',
+        loweredVerb: 'μειώσαμε',
+        learnFromRate: (stars, name, changes) => `Επειδή έβαλες ${stars}★ στο ${name}, ${changes} στο προφίλ σου.`,
+        learnFromSave: (name, changes) => `Επειδή αποθήκευσες το ${name} στα αγαπημένα, ${changes} στο προφίλ σου.`,
+        learnFromHistory: (changes) => `Με βάση τα αγαπημένα και τις βαθμολογίες σου, ${changes} στο προφίλ σου.`,
+        toastResetFlavors: 'Οι γεύσεις επανήλθαν στις αρχικές (Καπνίλα: Καθόλου)',
+        toastQuizSaved: 'Το κουίζ αποθηκεύτηκε! Πάτα «Γρήγορο Κουίζ Γεύσεων» όποτε θέλεις.',
+        toastQuizDone: 'Το κουίζ ολοκληρώθηκε! Οι γεύσεις σου ενημερώθηκαν.',
+        toastSaved: (name) => `Το ${name} αποθηκεύτηκε στα αγαπημένα!`,
+        toastRemoved: (name) => `Το ${name} αφαιρέθηκε από τα αγαπημένα.`,
+        toastClearedRating: (name) => `Αφαιρέθηκε η βαθμολογία για το ${name}`,
+        toastRated: (name, stars) => `Βαθμολόγησες ${name} με ${stars}★ — οι προτάσεις ενημερώθηκαν!`,
+        toastHistoryCleared: 'Το ιστορικό αγαπημένων & βαθμολογιών καθαρίστηκε',
+
+        categoryLabels: {
+          neat: 'Σκέτο Ποτό',
+          cocktail: 'Craft Κοκτέιλ',
+          'alcohol-free': 'Χωρίς Αλκοόλ (0%)'
+        },
+        baseLabels: {
+          Whisky: 'Ουίσκι',
+          Rum: 'Ρούμι',
+          Agave: 'Τεκίλα / Μεσκάλ',
+          Gin: 'Τζιν',
+          Vodka: 'Βότκα',
+          Greek: 'Τσίπουρο',
+          'Zero-Proof Botanical': 'Βοτανικό 0%'
+        },
+        occasions: {
+          summer: { label: '☀️ Καλοκαιρινό & Δροσιστικό', shortLabel: '☀️ Καλοκαιρινό' },
+          aperitivo: { label: '🌅 Aperitivo', shortLabel: '🌅 Aperitivo' },
+          sipper: { label: '🥃 Χωνευτικό / Μετά το Φαγητό', shortLabel: '🥃 Χωνευτικό' },
+          bold: { label: '🌙 Έντονο & Βραδινό', shortLabel: '🌙 Βραδινό' }
+        }
       }
     };
 
-    const FLAVOR_LABELS = {
-      sweet: 'Sweetness',
-      acid: 'Acidity / Citrus',
-      bitter: 'Bitterness',
-      smoke: 'Smokiness',
-      herbal: 'Herbal notes'
+    const OCCASION_BADGE_CLASSES = {
+      summer: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+      aperitivo: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+      sipper: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      bold: 'bg-rose-500/15 text-rose-300 border-rose-500/30'
     };
 
-    // Dataset of 15 Curated Beverages: 6 Neat Spirits + 6 Craft Cocktails + 3 Alcohol-Free (0% ABV)
+    // Dataset of 15 Curated Beverages (Bilingual notes & ingredients)
     const DRINKS = [
       {
         id: 'lagavulin16',
         name: 'Lagavulin 16yo Single Malt',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Whisky',
         abv: 43,
         occasions: ['sipper', 'bold'],
         icon: '🥃',
         notes: 'Intense Islay peat smoke, maritime iodine, rich sherry oak & dried fruit finish.',
+        notes_el: 'Έντονος καπνός τύρφης Islay, θαλασσινό ιώδιο, πλούσια δρυς sherry & αποξηραμένα φρούτα.',
         ingredients: '100% Aged Single Malt Scotch Whisky (16 Years)',
+        ingredients_el: '100% Παλαιωμένο Single Malt Scotch Ουίσκι (16 Ετών)',
         vector: { sweet: 30, acid: 10, bitter: 65, smoke: 95, herbal: 45 }
       },
       {
         id: 'zacapa23',
         name: 'Ron Zacapa 23 Solera',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Rum',
         abv: 40,
         occasions: ['sipper'],
         icon: '🏴‍☠️',
         notes: 'Velvety honeyed butterscotch, spiced oak, roasted cacao & warm vanilla.',
+        notes_el: 'Βελούδινη καραμέλα βουτύρου με μέλι, μπαχαρικά δρυός, καβουρδισμένο κακάο & ζεστή βανίλια.',
         ingredients: 'Guatemalan Solera Aged Sugarcane Rum (6 to 23 Years)',
+        ingredients_el: 'Παλαιωμένο Ρούμι Γουατεμάλας Solera (6 έως 23 Ετών)',
         vector: { sweet: 85, acid: 15, bitter: 25, smoke: 35, herbal: 30 }
       },
       {
         id: 'donjulio1942',
         name: 'Don Julio 1942 Añejo',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Agave',
         abv: 38,
         occasions: ['sipper', 'bold'],
         icon: '🌵',
-        notes: 'Roasted blue Weber agave, caramel vanilla, toasted oak & gentle pepper spice.',
+        notes: 'Roasted blue Weber agave, caramel vanilla, toasted oak & gentle spice.',
+        notes_el: 'Ψημένη μπλε αγαύη Weber, βανίλια καραμέλας, καβουρδισμένη δρυς & ήπια μπαχαρικά.',
         ingredients: '100% Blue Weber Agave Añejo Tequila',
+        ingredients_el: '100% Μπλε Αγαύη Weber Τεκίλα Añejo',
         vector: { sweet: 65, acid: 25, bitter: 20, smoke: 45, herbal: 50 }
       },
       {
         id: 'monkey47',
         name: 'Monkey 47 Schwarzwald Gin',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Gin',
         abv: 47,
         occasions: ['aperitivo', 'summer'],
         icon: '🌿',
         notes: '47 hand-picked botanicals, brisk spruce tips, lingonberry & zesty citrus peel.',
+        notes_el: '47 διαλεγμένα βότανα Μέλανα Δρυμού, έλατο, κόκκινα μούρα & φλούδα εσπεριδοειδών.',
         ingredients: 'Black Forest Dry Gin (47 Botanicals & Lingonberry)',
+        ingredients_el: 'Dry Τζιν Μέλανα Δρυμού (47 Βότανα & Lingonberry)',
         vector: { sweet: 20, acid: 60, bitter: 55, smoke: 10, herbal: 95 }
       },
       {
         id: 'belvedere_rye',
         name: 'Belvedere Single Estate Rye',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Vodka',
         abv: 40,
         occasions: ['aperitivo', 'summer'],
         icon: '❄️',
         notes: 'Crisp Dankowskie Diamond rye, white pepper, subtle almond & clean mineral finish.',
+        notes_el: 'Τραγανή σίκαλη Dankowskie Diamond, λευκό πιπέρι, διακριτικό αμύγδαλο & καθαρή επίγευση.',
         ingredients: '100% Polish Dankowskie Diamond Rye Estate Vodka',
+        ingredients_el: '100% Πολωνική Βότκα από Σίκαλη Dankowskie Diamond',
         vector: { sweet: 20, acid: 35, bitter: 30, smoke: 10, herbal: 35 }
       },
       {
         id: 'dark_cave_tsipouro',
         name: 'Dark Cave Aged Tsipouro',
         category: 'neat',
-        categoryLabel: 'Neat Spirit',
         baseSpirit: 'Greek',
         abv: 40,
         occasions: ['sipper', 'aperitivo'],
         icon: '🍇',
         notes: '5-year oak-aged Greek grape pomace spirit with dried fig, vanilla & sweet spice.',
+        notes_el: 'Παλαιωμένο τσίπουρο 5 ετών σε δρύινα βαρέλια με νότες αποξηραμένου σύκου, βανίλιας & μπαχαρικών.',
         ingredients: 'Aged Thessalian Grape Distillate (French & US Oak Barrels)',
+        ingredients_el: 'Παλαιωμένο Απόσταγμα Σταφυλιού Θεσσαλίας (Δρύινα Βαρέλια)',
         vector: { sweet: 55, acid: 25, bitter: 45, smoke: 55, herbal: 75 }
       },
       {
         id: 'smoky_mezcalita',
         name: 'Smoky Rosemary Mezcalita',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Agave',
         abv: 21,
         occasions: ['summer', 'bold'],
         icon: '🍸',
         notes: 'Artisanal Espadín mezcal, fresh lime, blood orange & aromatic torched rosemary.',
+        notes_el: 'Καπνιστό mezcal Espadín, φρέσκο λάιμ, σαγκουίνι & αρωματικό καψαλισμένο δεντρολίβανο.',
         ingredients: 'Espadín Mezcal, Fresh Lime, Blood Orange, Agave Nectar, Torched Rosemary',
+        ingredients_el: 'Mezcal Espadín, Φρέσκο Λάιμ, Σαγκουίνι, Σιρόπι Αγαύης, Δεντρολίβανο',
         vector: { sweet: 40, acid: 80, bitter: 45, smoke: 85, herbal: 70 }
       },
       {
         id: 'negroni_classico',
         name: 'Negroni Classico',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Gin',
         abv: 24,
         occasions: ['aperitivo', 'bold'],
         icon: '🍊',
         notes: 'Iconic Italian aperitivo balancing botanical gin, bitter Campari & sweet vermouth.',
+        notes_el: 'Κλασικό ιταλικό aperitivo που ισορροπεί βοτανικό τζιν, πικρό Campari & γλυκό βερμούτ.',
         ingredients: 'London Dry Gin, Campari Bitter, Sweet Red Vermouth, Expressed Orange Peel',
+        ingredients_el: 'London Dry Τζιν, Campari Bitter, Γλυκό Κόκκινο Βερμούτ, Φλούδα Πορτοκαλιού',
         vector: { sweet: 45, acid: 30, bitter: 95, smoke: 15, herbal: 85 }
       },
       {
         id: 'smoked_old_fashioned',
         name: 'Smoked Maple Old Fashioned',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Whisky',
         abv: 31,
         occasions: ['sipper', 'bold'],
         icon: '🥃',
         notes: 'Small-batch bourbon, hickory wood smoke, Angostura bitters & dark maple syrup.',
+        notes_el: 'Μπέρμπον ουίσκι, φυσικός καπνός ξύλου, αρωματικά bitters Angostura & σιρόπι σφενδάμου.',
         ingredients: 'Bourbon Whisky, Dark Maple Syrup, Angostura Bitters, Hickory Smoke',
+        ingredients_el: 'Bourbon Ουίσκι, Σκούρο Σιρόπι Σφενδάμου, Angostura Bitters, Καπνός Ξύλου',
         vector: { sweet: 60, acid: 15, bitter: 70, smoke: 80, herbal: 50 }
       },
       {
         id: 'jungle_bird',
         name: 'Blackstrap Jungle Bird',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Rum',
         abv: 19,
         occasions: ['summer', 'aperitivo'],
         icon: '🍍',
         notes: 'Dark Jamaican pot-still rum meets bitter Campari, roasted pineapple & fresh lime.',
+        notes_el: 'Σκούρο τζαμαϊκανό ρούμι συναντά το πικρό Campari, ψητό ανανά & φρέσκο λάιμ.',
         ingredients: 'Dark Jamaican Rum, Campari, Fresh Pineapple Juice, Lime, Demerara',
+        ingredients_el: 'Σκούρο Τζαμαϊκανό Ρούμι, Campari, Φρέσκος Χυμός Ανανά, Λάιμ, Demerara',
         vector: { sweet: 65, acid: 70, bitter: 65, smoke: 30, herbal: 45 }
       },
       {
         id: 'espresso_martini',
         name: 'Velvet Espresso Martini',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Vodka',
         abv: 20,
         occasions: ['bold', 'sipper'],
         icon: '☕',
         notes: 'Rye vodka shaken hard with specialty Arabica espresso, coffee liqueur & sea salt.',
+        notes_el: 'Βότκα σίκαλης χτυπημένη με φρέσκο εσπρέσο Arabica, λικέρ καφέ & νιφάδα θαλασσινού αλατιού.',
         ingredients: 'Rye Vodka, Fresh Arabica Espresso, Coffee Liqueur, Saline Drop',
+        ingredients_el: 'Βότκα Σίκαλης, Φρέσκος Εσπρέσο Arabica, Λικέρ Καφέ, Σταγόνα Αλατόνερου',
         vector: { sweet: 55, acid: 30, bitter: 75, smoke: 45, herbal: 25 }
       },
       {
         id: 'aegean_spritz',
         name: 'Aegean Mastiha & Tsipouro Sour',
         category: 'cocktail',
-        categoryLabel: 'Craft Cocktail',
         baseSpirit: 'Greek',
         abv: 18,
         occasions: ['summer', 'aperitivo'],
         icon: '🌿',
         notes: 'Aromatic Greek tsipouro layered with Chios mastiha tears, fresh lemon & basil.',
+        notes_el: 'Αρωματικό ελληνικό τσίπουρο με μαστίχα Χίου, φρέσκο χυμό λεμονιού & φύλλα βασιλικού.',
         ingredients: 'Greek Tsipouro, Chios Mastiha Liqueur, Fresh Lemon Juice, Crushed Basil',
+        ingredients_el: 'Ελληνικό Τσίπουρο, Λικέρ Μαστίχας Χίου, Φρέσκο Λεμόνι, Φύλλα Βασιλικού',
         vector: { sweet: 50, acid: 75, bitter: 30, smoke: 15, herbal: 90 }
       },
       {
         id: 'virgin_grapefruit_spritz',
         name: 'Virgin Grapefruit & Rosemary Spritz',
         category: 'alcohol-free',
-        categoryLabel: 'Alcohol-Free (0%)',
         baseSpirit: 'Zero-Proof Botanical',
         abv: 0,
         occasions: ['summer', 'aperitivo'],
         icon: '🍹',
         notes: 'Crisp pink grapefruit, gentian root bitterness, garden rosemary & sparkling botanical water.',
+        notes_el: 'Δροσερό ροζ γκρέιπφρουτ, βοτανική πικράδα γεντιανής, δεντρολίβανο & ανθρακούχο νερό.',
         ingredients: 'Fresh Pink Grapefruit, Rosemary Hydrosol, Gentian Bitter Extract, Sparkling Water',
+        ingredients_el: 'Φρέσκο Ροζ Γκρέιπφρουτ, Απόσταγμα Δεντρολίβανου, Εκχύλισμα Γεντιανής, Σόδα',
         vector: { sweet: 45, acid: 85, bitter: 60, smoke: 10, herbal: 80 }
       },
       {
         id: 'smoked_ginger_mule_zero',
         name: 'Smoked Ginger & Chili Mule 0.0%',
         category: 'alcohol-free',
-        categoryLabel: 'Alcohol-Free (0%)',
         baseSpirit: 'Zero-Proof Botanical',
         abv: 0,
         occasions: ['summer', 'bold'],
         icon: '🌶️',
         notes: 'Fiery cold-pressed ginger, smoked lapsang tea distillate, lime & subtle chili warmth.',
+        notes_el: 'Πικάντικο φρέσκο τζίντζερ, απόσταγμα καπνιστού τσαγιού, λάιμ & απαλή ζεστασιά τσίλι.',
         ingredients: 'Cold-Pressed Ginger, Smoked Tea Distillate, Fresh Lime, Agave, Chili Tincture',
+        ingredients_el: 'Φρέσκο Τζίντζερ, Απόσταγμα Καπνιστού Τσαγιού, Λάιμ, Αγαύη, Νότα Τσίλι',
         vector: { sweet: 55, acid: 75, bitter: 30, smoke: 70, herbal: 60 }
       },
       {
         id: 'botanical_bitters_tonic',
         name: 'Botanical Bitters & Blood Orange Tonic',
         category: 'alcohol-free',
-        categoryLabel: 'Alcohol-Free (0%)',
         baseSpirit: 'Zero-Proof Botanical',
         abv: 0,
         occasions: ['aperitivo', 'sipper'],
         icon: '🍊',
         notes: 'Complex Italian-style zero-proof aperitivo with wormwood, cinchona bark & Sicilian blood orange.',
+        notes_el: 'Πολύπλοκο ιταλικού τύπου aperitivo χωρίς αλκοόλ με αψιθιά, φλοιό κιγχόνης & σαγκουίνι.',
         ingredients: 'Zero-Proof Botanical Bitters, Blood Orange Juice, Cinchona Bark, Indian Tonic',
+        ingredients_el: 'Βοτανικά Bitters 0%, Χυμός Σαγκουίνι, Φλοιός Κιγχόνης, Indian Tonic',
         vector: { sweet: 40, acid: 50, bitter: 88, smoke: 15, herbal: 85 }
       }
     ];
@@ -1098,16 +1553,13 @@
       dna: 'ydp_dna_v4',
       quiz: 'ydp_quiz_v4',
       favorites: 'ydp_favorites_v4',
-      ratings: 'ydp_ratings_v4'
+      ratings: 'ydp_ratings_v4',
+      lang: 'ydp_lang_v4'
     };
 
-    const FIVE_SCALE_LABELS = {
-      0: 'None',
-      25: 'Light',
-      50: 'Medium',
-      75: 'Strong',
-      100: 'Intense'
-    };
+    function t() {
+      return I18N[currentLang] || I18N.en;
+    }
 
     function snapToFiveScale(val) {
       const clamped = Math.max(0, Math.min(100, Number(val) || 0));
@@ -1118,6 +1570,7 @@
     const DEFAULT_DNA = { sweet: 50, acid: 50, bitter: 25, smoke: 0, herbal: 50 };
 
     // Core User Profile & Filter State
+    let currentLang = 'en';
     let baseUserDNA = { ...DEFAULT_DNA };
     let effectiveUserDNA = { ...DEFAULT_DNA };
     let quizAnswers = { coffee: null, snack: null, fresh: null };
@@ -1127,7 +1580,7 @@
 
     let favoriteIds = [];
     let userRatings = {}; // { drinkId: 1..5 }
-    let lastLearningReason = '';
+    let lastLearningAction = null; // { type: 'rate' | 'save', drinkId, stars }
 
     let currentCategory = 'all';
     let currentSpirit = 'all';
@@ -1141,6 +1594,171 @@
     let currentServeMode = 'neat';
     let toastTimer = null;
 
+    // --- Localized Drink Helpers ---
+    function getDrinkNotes(drink) {
+      return currentLang === 'el' && drink.notes_el ? drink.notes_el : drink.notes;
+    }
+
+    function getDrinkIngredients(drink) {
+      return currentLang === 'el' && drink.ingredients_el ? drink.ingredients_el : drink.ingredients;
+    }
+
+    function getDrinkCategoryLabel(drink) {
+      return t().categoryLabels[drink.category] || drink.category;
+    }
+
+    function getDrinkBaseLabel(drink) {
+      return t().baseLabels[drink.baseSpirit] || drink.baseSpirit;
+    }
+
+    // --- Language Switching ---
+    function setLanguage(lang, shouldPersist = true) {
+      currentLang = lang === 'el' ? 'el' : 'en';
+      document.documentElement.lang = currentLang;
+
+      const enBtn = document.getElementById('langBtn-en');
+      const elBtn = document.getElementById('langBtn-el');
+      if (enBtn && elBtn) {
+        enBtn.className = currentLang === 'en'
+          ? 'px-2 py-1 rounded-full bg-amber-500 text-zinc-950 transition'
+          : 'px-2 py-1 rounded-full text-zinc-400 hover:text-zinc-200 transition';
+        elBtn.className = currentLang === 'el'
+          ? 'px-2 py-1 rounded-full bg-amber-500 text-zinc-950 transition'
+          : 'px-2 py-1 rounded-full text-zinc-400 hover:text-zinc-200 transition';
+      }
+
+      if (shouldPersist) {
+        persistState();
+      }
+
+      applyStaticTranslations();
+      populatePredictorSelect();
+      syncSlidersToBaseDNA();
+      syncQuizUI();
+      updateDNA(false);
+    }
+
+    function applyStaticTranslations() {
+      const dict = t();
+
+      // Header & Guide Modal
+      document.getElementById('headerSubtitle').textContent = dict.headerSubtitle;
+      document.getElementById('guideBtnLabel').textContent = dict.guideBtn;
+      document.getElementById('guideModalTitle').textContent = dict.guideTitle;
+      document.getElementById('guideModalIntro').textContent = dict.guideIntro;
+      document.getElementById('guideCard1Title').textContent = dict.guideCard1Title;
+      document.getElementById('guideCard1Body').innerHTML = dict.guideCard1Body;
+      document.getElementById('guideCard2Title').textContent = dict.guideCard2Title;
+      document.getElementById('guideCard2Body').innerHTML = dict.guideCard2Body;
+      document.getElementById('guideCard3Title').textContent = dict.guideCard3Title;
+      document.getElementById('guideCard3Badge').textContent = dict.guideCard3Badge;
+      document.getElementById('guideCard3Body').innerHTML = dict.guideCard3Body;
+      document.getElementById('guideGotItBtn').textContent = dict.guideGotIt;
+
+      // Bottom Nav
+      document.getElementById('navLabel-dna').textContent = dict.navDna;
+      document.getElementById('navLabel-discover').textContent = dict.navDiscover;
+      document.getElementById('navLabel-predictor').textContent = dict.navPredictor;
+
+      // Tab 1: Quiz & Profile
+      document.getElementById('quizCollapsedTitle').textContent = dict.quizTitle;
+      document.getElementById('quizHeaderTitle').textContent = dict.quizTitle;
+      document.getElementById('quizHideBtn').textContent = dict.quizHide;
+      document.getElementById('quizQ1Text').textContent = dict.quizQ1;
+      document.getElementById('qBtn-coffee-latte').textContent = dict.qLatte;
+      document.getElementById('qBtn-coffee-espresso').textContent = dict.qEspresso;
+      document.getElementById('qBtn-coffee-campfire').textContent = dict.qCampfire;
+      document.getElementById('quizQ2Text').textContent = dict.quizQ2;
+      document.getElementById('qBtn-snack-fruit').textContent = dict.qFruit;
+      document.getElementById('qBtn-snack-darkchoco').textContent = dict.qDarkChoco;
+      document.getElementById('qBtn-snack-bbq').textContent = dict.qBbq;
+      document.getElementById('quizQ3Text').textContent = dict.quizQ3;
+      document.getElementById('qBtn-fresh-grapefruit').textContent = dict.qGrapefruit;
+      document.getElementById('qBtn-fresh-orange').textContent = dict.qOrange;
+      document.getElementById('qBtn-fresh-herbs').textContent = dict.qHerbs;
+      document.getElementById('quizPrevBtn').textContent = dict.quizBack;
+
+      document.getElementById('profileCardTitle').textContent = dict.profileCardTitle;
+      document.getElementById('profileCardSubtitle').textContent = dict.profileCardSubtitle;
+      document.getElementById('profileResetBtn').textContent = dict.resetBtn;
+      document.getElementById('legendBaseLabel').innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> ${dict.legendBase}`;
+      document.getElementById('legendLearnedLabel').innerHTML = `<span class="w-3 border-t-2 border-dashed border-emerald-400"></span> ${dict.legendLearned}`;
+      document.getElementById('profileLearningHeader').textContent = dict.learningHeader;
+
+      document.getElementById('presetBtn-peat').textContent = dict.presetPeat;
+      document.getElementById('presetBtn-citrus').textContent = dict.presetCitrus;
+      document.getElementById('presetBtn-botanical').textContent = dict.presetBotanical;
+      document.getElementById('presetBtn-aged').textContent = dict.presetAged;
+      document.getElementById('presetBtn-spritz').textContent = dict.presetSpritz;
+
+      document.getElementById('sliderLabel-sweet').textContent = dict.sliderSweet;
+      document.getElementById('sliderLabel-acid').textContent = dict.sliderAcid;
+      document.getElementById('sliderLabel-bitter').textContent = dict.sliderBitter;
+      document.getElementById('sliderLabel-smoke').textContent = dict.sliderSmoke;
+      document.getElementById('sliderLabel-herbal').textContent = dict.sliderHerbal;
+
+      [0, 25, 50, 75, 100].forEach(lvl => {
+        const anchor = document.getElementById(`anchor-${lvl}`);
+        if (anchor) anchor.textContent = dict.levels[lvl];
+      });
+
+      document.getElementById('historyDrawerTitle').textContent = dict.historyTitle;
+      document.getElementById('historyDrawerHint').textContent = dict.historyHint;
+      document.getElementById('historyResetBtn').textContent = dict.historyClearAll;
+      document.getElementById('ctaDiscoverBtn').textContent = dict.ctaDiscover;
+
+      // Tab 2: Discover & Filters
+      document.getElementById('discoverSearchInput').placeholder = dict.searchPlaceholder;
+      document.getElementById('filterFormatLabel').textContent = dict.filterFormat;
+      document.getElementById('cat-all').textContent = dict.catAll;
+      document.getElementById('cat-neat').textContent = dict.catNeat;
+      document.getElementById('cat-cocktail').textContent = dict.catCocktail;
+
+      document.getElementById('filterBaseLabel').textContent = dict.filterBase;
+      document.getElementById('spBtn-all').textContent = dict.spAll;
+      document.getElementById('spBtn-Whisky').textContent = dict.spWhisky;
+      document.getElementById('spBtn-Rum').textContent = dict.spRum;
+      document.getElementById('spBtn-Agave').textContent = dict.spAgave;
+      document.getElementById('spBtn-Gin').textContent = dict.spGin;
+      document.getElementById('spBtn-Vodka').textContent = dict.spVodka;
+      document.getElementById('spBtn-Greek').textContent = dict.spGreek;
+      document.getElementById('spBtn-Zero').textContent = dict.spZero;
+
+      document.getElementById('filterAbvLabel').textContent = dict.filterAbv;
+      document.getElementById('abvBtn-all').textContent = dict.abvAll;
+      document.getElementById('abvBtn-zero').textContent = dict.abvZero;
+      document.getElementById('abvBtn-light').textContent = dict.abvLight;
+      document.getElementById('abvBtn-medium').textContent = dict.abvMedium;
+      document.getElementById('abvBtn-high').textContent = dict.abvHigh;
+
+      document.getElementById('filterOccasionLabel').textContent = dict.filterOccasion;
+      document.getElementById('occBtn-all').textContent = dict.occAll;
+      document.getElementById('occBtn-summer').textContent = dict.occSummer;
+      document.getElementById('occBtn-aperitivo').textContent = dict.occAperitivo;
+      document.getElementById('occBtn-sipper').textContent = dict.occSipper;
+      document.getElementById('occBtn-bold').textContent = dict.occBold;
+
+      document.getElementById('filterDrawerResetBtn').textContent = dict.resetBtn;
+      document.getElementById('filterDrawerDoneBtn').textContent = dict.doneBtn;
+      document.getElementById('resetFiltersBtn').textContent = dict.clearAllFilters;
+      document.getElementById('discoverHelperLine').innerHTML = dict.discoverHelper;
+
+      // Tab 3: Predictor
+      document.getElementById('predictorSelectLabel').textContent = dict.predictorSelectLabel;
+      document.getElementById('predictorHelperLine').innerHTML = dict.predictorHelper;
+      document.getElementById('predScoreBoxLabel').textContent = dict.predictedScoreLabel;
+      document.getElementById('predRatePrompt').textContent = dict.triedItPrompt;
+      document.getElementById('serveSimTitle').textContent = dict.serveSimTitle;
+      document.getElementById('serveSimSubtitle').textContent = dict.serveSimSubtitle;
+      document.getElementById('serve-neat').textContent = dict.serveNeat;
+      document.getElementById('serve-rocks').textContent = dict.serveRocks;
+      document.getElementById('serve-twist').textContent = dict.serveTwist;
+      document.getElementById('serve-water').textContent = dict.serveWater;
+      document.getElementById('compareRadarTitle').textContent = dict.compareRadarTitle;
+      document.getElementById('compareDrinkLegend').innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400"></span> ${dict.drinkProfileLegend}`;
+      document.getElementById('breakdownHeading').textContent = dict.breakdownHeading;
+    }
+
     // --- Guide Modal Toggle ---
     function toggleGuideModal(forceState) {
       const modal = document.getElementById('guideModal');
@@ -1152,6 +1770,11 @@
     // --- LocalStorage Load & Save ---
     function loadPersistedState() {
       try {
+        const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+        if (savedLang === 'en' || savedLang === 'el') {
+          currentLang = savedLang;
+        }
+
         const savedDna = JSON.parse(localStorage.getItem(STORAGE_KEYS.dna) || 'null');
         if (savedDna && typeof savedDna === 'object') {
           ['sweet', 'acid', 'bitter', 'smoke', 'herbal'].forEach(k => {
@@ -1201,6 +1824,7 @@
 
     function persistState() {
       try {
+        localStorage.setItem(STORAGE_KEYS.lang, currentLang);
         localStorage.setItem(STORAGE_KEYS.dna, JSON.stringify(baseUserDNA));
         localStorage.setItem(STORAGE_KEYS.quiz, JSON.stringify({
           answers: quizAnswers,
@@ -1231,10 +1855,11 @@
 
     // --- 5-Stop Stepped Slider Sync & Controls ---
     function getLevelLabelForScore(val) {
-      return FIVE_SCALE_LABELS[snapToFiveScale(val)];
+      return t().levels[snapToFiveScale(val)];
     }
 
     function syncSlidersToBaseDNA() {
+      const levelsMap = t().levels;
       ['sweet', 'acid', 'bitter', 'smoke', 'herbal'].forEach(flavor => {
         const currentVal = snapToFiveScale(baseUserDNA[flavor]);
         const stepIdx = Math.round(currentVal / 25);
@@ -1242,7 +1867,7 @@
 
         const badge = document.getElementById('val-' + flavor);
         if (badge) {
-          badge.textContent = FIVE_SCALE_LABELS[currentVal];
+          badge.textContent = levelsMap[currentVal];
         }
 
         const slider = document.getElementById('slider-' + flavor);
@@ -1275,7 +1900,7 @@
       syncSlidersToBaseDNA();
       syncQuizUI();
       updateDNA(true);
-      showToast('Flavors reset to default (Smoke: None)');
+      showToast(t().toastResetFlavors);
     }
 
     // --- 30-Second Stepped Quick Taste Quiz Logic ---
@@ -1293,11 +1918,12 @@
       syncQuizUI();
       persistState();
       if (manualDone) {
-        showToast('Taste Quiz saved! Tap "Quick Taste Quiz" anytime to edit.');
+        showToast(t().toastQuizSaved);
       }
     }
 
     function syncQuizUI() {
+      const dict = t();
       const answeredCount = Object.values(quizAnswers).filter(Boolean).length;
       const statusBadge = document.getElementById('quizStatusBadge');
       const collapsedBtn = document.getElementById('quizCollapsedBtn');
@@ -1305,14 +1931,14 @@
       const collapsedBadge = document.getElementById('quizCollapsedBadge');
 
       if (statusBadge) {
-        statusBadge.textContent = answeredCount === 3 ? '✓ 3/3 Applied' : `Step ${activeQuizStep + 1} of 3`;
+        statusBadge.textContent = answeredCount === 3 ? dict.quiz3Applied : dict.quizStepOf(activeQuizStep + 1);
         statusBadge.className = answeredCount === 3
           ? 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold'
           : 'text-[10px] px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 font-semibold';
       }
 
       if (collapsedBadge) {
-        collapsedBadge.textContent = answeredCount > 0 ? `✓ ${answeredCount}/3 Applied • Retake` : 'Open Quiz';
+        collapsedBadge.textContent = answeredCount > 0 ? dict.quizCollapsedApplied(answeredCount) : dict.quizCollapsedOpen;
       }
 
       if (collapsedBtn && expandedCard) {
@@ -1335,7 +1961,7 @@
       const nextBtn = document.getElementById('quizNextBtn');
       if (prevBtn) prevBtn.classList.toggle('hidden', activeQuizStep === 0);
       if (nextBtn) {
-        nextBtn.textContent = activeQuizStep === 2 ? 'Done ✓' : 'Next →';
+        nextBtn.textContent = activeQuizStep === 2 ? dict.quizDone : dict.quizNext;
         nextBtn.onclick = activeQuizStep === 2 ? () => setQuizCollapsed(true, true) : () => stepQuiz(1);
       }
 
@@ -1353,7 +1979,6 @@
     function answerQuiz(questionKey, choiceVal) {
       quizAnswers[questionKey] = choiceVal;
 
-      // Start from clean baseline where Smokiness is None (0) unless explicitly triggered
       const profile = { sweet: 45, acid: 45, bitter: 30, smoke: 0, herbal: 45 };
 
       if (quizAnswers.coffee === 'latte') {
@@ -1403,7 +2028,7 @@
         isQuizCollapsed = true;
         syncQuizUI();
         persistState();
-        showToast('Quiz complete! Your flavor sliders are updated.');
+        showToast(t().toastQuizDone);
       } else {
         if (activeQuizStep < 2) {
           activeQuizStep += 1;
@@ -1462,7 +2087,7 @@
         let weight = 0;
 
         if (rating !== undefined) {
-          weight += (rating - 3) * 0.22; // 5★ => +0.44, 4★ => +0.22, 1★ => -0.44
+          weight += (rating - 3) * 0.22;
         }
         if (isFav) {
           weight += 0.25;
@@ -1490,11 +2115,12 @@
       );
     }
 
-    function buildPlainEnglishLearningSummary(triggerDrink, actionType, starsVal) {
+    function buildPlainEnglishLearningSummary() {
+      const dict = t();
       const keys = ['sweet', 'acid', 'bitter', 'smoke', 'herbal'];
       const diffs = keys.map(k => ({
         key: k,
-        label: FLAVOR_LABELS[k],
+        label: dict.flavorNames[k],
         diff: effectiveUserDNA[k] - baseUserDNA[k]
       })).filter(d => Math.abs(d.diff) >= 2)
         .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff));
@@ -1503,21 +2129,26 @@
         return '';
       }
 
+      const joiner = currentLang === 'el' ? ' και ' : ' and ';
       const topChanges = diffs.slice(0, 2).map(d => {
-        const direction = d.diff > 0 ? 'boosted' : 'lowered';
-        return `${direction} ${d.label} (${d.diff > 0 ? '+' : ''}${d.diff}%)`;
-      });
+        const verb = d.diff > 0 ? dict.boostedVerb : dict.loweredVerb;
+        return `${verb} ${d.label} (${d.diff > 0 ? '+' : ''}${d.diff}%)`;
+      }).join(joiner);
 
-      if (triggerDrink && actionType === 'rate') {
-        return `Because you rated ${starsVal}★ on ${triggerDrink.name}, we ${topChanges.join(' and ')} in your profile.`;
+      if (lastLearningAction) {
+        const triggerDrink = DRINKS.find(d => d.id === lastLearningAction.drinkId);
+        if (triggerDrink && lastLearningAction.type === 'rate') {
+          return dict.learnFromRate(lastLearningAction.stars, triggerDrink.name, topChanges);
+        }
+        if (triggerDrink && lastLearningAction.type === 'save') {
+          return dict.learnFromSave(triggerDrink.name, topChanges);
+        }
       }
-      if (triggerDrink && actionType === 'save') {
-        return `Because you saved ${triggerDrink.name} to favorites, we ${topChanges.join(' and ')} in your profile.`;
-      }
-      return `Based on your saved & rated drinks, we ${topChanges.join(' and ')} in your profile.`;
+      return dict.learnFromHistory(topChanges);
     }
 
     function renderProfileLearningBanner() {
+      const dict = t();
       const box = document.getElementById('profileLearningBox');
       const textEl = document.getElementById('profileLearningText');
       const chipsEl = document.getElementById('profileShiftChips');
@@ -1535,8 +2166,7 @@
         return;
       }
 
-      const summary = lastLearningReason || buildPlainEnglishLearningSummary(null, null, null);
-      textEl.textContent = summary;
+      textEl.textContent = buildPlainEnglishLearningSummary();
 
       const keys = ['sweet', 'acid', 'bitter', 'smoke', 'herbal'];
       const chips = keys.map(k => {
@@ -1544,7 +2174,7 @@
         if (Math.abs(diff) < 2) return '';
         const isUp = diff > 0;
         return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isUp ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/35' : 'bg-amber-500/20 text-amber-300 border border-amber-500/35'}">
-          ${FLAVOR_LABELS[k]} ${isUp ? '+' : ''}${diff}%
+          ${dict.radarAxes[k]} ${isUp ? '+' : ''}${diff}%
         </span>`;
       }).filter(Boolean).join('');
 
@@ -1567,7 +2197,7 @@
       });
 
       const cosine = (normU && normD) ? (dot / (Math.sqrt(normU) * Math.sqrt(normD))) : 0;
-      const mae = absDiffSum / (keys.length * 100); // 0 (exact) to 1 (100% apart on every flavor)
+      const mae = absDiffSum / (keys.length * 100);
       const proximity = Math.pow(Math.max(0, 1 - mae), 1.45);
       const rawScore = (proximity * 0.68 + cosine * 0.32) * 100;
 
@@ -1584,22 +2214,24 @@
       if (event) event.stopPropagation();
       const drink = DRINKS.find(d => d.id === drinkId);
       if (!drink) return;
+      const dict = t();
 
       const idx = favoriteIds.indexOf(drinkId);
       if (idx === -1) {
         favoriteIds.push(drinkId);
         recomputeEffectiveDNA();
-        lastLearningReason = buildPlainEnglishLearningSummary(drink, 'save', null);
+        lastLearningAction = { type: 'save', drinkId: drink.id, stars: null };
+        const summary = buildPlainEnglishLearningSummary();
         persistState();
         updateDNA(false);
-        showToast(lastLearningReason || `Saved ${drink.name} to favorites!`);
+        showToast(summary || dict.toastSaved(drink.name));
       } else {
         favoriteIds.splice(idx, 1);
         recomputeEffectiveDNA();
-        lastLearningReason = buildPlainEnglishLearningSummary(null, null, null);
+        lastLearningAction = null;
         persistState();
         updateDNA(false);
-        showToast(`Removed ${drink.name} from saved drinks.`);
+        showToast(dict.toastRemoved(drink.name));
       }
     }
 
@@ -1607,31 +2239,33 @@
       if (event) event.stopPropagation();
       const drink = DRINKS.find(d => d.id === drinkId);
       if (!drink) return;
+      const dict = t();
 
       if (userRatings[drinkId] === stars) {
         delete userRatings[drinkId];
         recomputeEffectiveDNA();
-        lastLearningReason = buildPlainEnglishLearningSummary(null, null, null);
+        lastLearningAction = null;
         persistState();
         updateDNA(false);
-        showToast(`Cleared rating for ${drink.name}`);
+        showToast(dict.toastClearedRating(drink.name));
       } else {
         userRatings[drinkId] = stars;
         recomputeEffectiveDNA();
-        lastLearningReason = buildPlainEnglishLearningSummary(drink, 'rate', stars);
+        lastLearningAction = { type: 'rate', drinkId: drink.id, stars };
+        const summary = buildPlainEnglishLearningSummary();
         persistState();
         updateDNA(false);
-        showToast(lastLearningReason || `Rated ${drink.name} ${stars}★ — your recommendations updated!`);
+        showToast(summary || dict.toastRated(drink.name, stars));
       }
     }
 
     function resetTastingHistory() {
       favoriteIds = [];
       userRatings = {};
-      lastLearningReason = '';
+      lastLearningAction = null;
       persistState();
       updateDNA(false);
-      showToast('Saved & rated history cleared');
+      showToast(t().toastHistoryCleared);
     }
 
     // --- Taste Profile Update & Radar Rendering ---
@@ -1644,12 +2278,13 @@
 
       recomputeEffectiveDNA();
 
+      const traitsDict = t().traits;
       const sortedTraits = [
-        { label: 'Sweet', v: effectiveUserDNA.sweet },
-        { label: 'Citrus', v: effectiveUserDNA.acid },
-        { label: 'Bitter', v: effectiveUserDNA.bitter },
-        { label: 'Smoky', v: effectiveUserDNA.smoke },
-        { label: 'Botanical', v: effectiveUserDNA.herbal }
+        { label: traitsDict.sweet, v: effectiveUserDNA.sweet },
+        { label: traitsDict.acid, v: effectiveUserDNA.acid },
+        { label: traitsDict.bitter, v: effectiveUserDNA.bitter },
+        { label: traitsDict.smoke, v: effectiveUserDNA.smoke },
+        { label: traitsDict.herbal, v: effectiveUserDNA.herbal }
       ].sort((a, b) => b.v - a.v);
 
       document.getElementById('dnaSummaryBadge').textContent = `${sortedTraits[0].label} & ${sortedTraits[1].label}`;
@@ -1675,13 +2310,14 @@
     function drawRadar(svgId, primaryVec, secondaryVec, secondaryStyle = 'drink') {
       const svg = document.getElementById(svgId);
       if (!svg) return;
+      const axesDict = t().radarAxes;
       const cx = 110, cy = 104, maxR = 68;
       const labels = [
-        { key: 'sweet', name: 'Sweet' },
-        { key: 'acid', name: 'Acidity' },
-        { key: 'bitter', name: 'Bitter' },
-        { key: 'smoke', name: 'Smoke' },
-        { key: 'herbal', name: 'Herbal' }
+        { key: 'sweet', name: axesDict.sweet },
+        { key: 'acid', name: axesDict.acid },
+        { key: 'bitter', name: axesDict.bitter },
+        { key: 'smoke', name: axesDict.smoke },
+        { key: 'herbal', name: axesDict.herbal }
       ];
 
       let html = '';
@@ -1736,6 +2372,7 @@
     }
 
     function renderTastingHistory() {
+      const dict = t();
       const ratedIds = Object.keys(userRatings);
       const uniqueIds = Array.from(new Set([...favoriteIds, ...ratedIds]));
       const countBadge = document.getElementById('historyCountBadge');
@@ -1744,13 +2381,13 @@
       const listEl = document.getElementById('tastingHistoryList');
 
       countBadge.textContent = uniqueIds.length;
-      subtitle.textContent = `${ratedIds.length} rated • ${favoriteIds.length} saved`;
+      subtitle.textContent = dict.historySummary(ratedIds.length, favoriteIds.length);
       resetBtn.classList.toggle('hidden', uniqueIds.length === 0);
 
       if (uniqueIds.length === 0) {
         listEl.innerHTML = `
           <div class="text-[11px] text-zinc-400 bg-zinc-950/70 border border-dashed border-zinc-800 rounded-xl p-2.5 text-center">
-            No drinks saved or rated yet. Tap <span class="text-rose-400 font-bold">♡</span> or <span class="text-amber-400 font-bold">★</span> on any drink in <strong>Discover</strong>.
+            ${dict.historyEmpty}
           </div>
         `;
         return;
@@ -1767,11 +2404,11 @@
               <span class="text-base shrink-0">${d.icon}</span>
               <div class="truncate">
                 <div class="text-xs font-bold text-white truncate">${d.name}</div>
-                <div class="text-[10px] text-zinc-400">${d.categoryLabel} • ${d.abv === 0 ? '0% Alcohol-Free' : d.abv + '% ABV'}</div>
+                <div class="text-[10px] text-zinc-400">${getDrinkCategoryLabel(d)} • ${d.abv === 0 ? dict.zeroAbvPill : d.abv + '% ABV'}</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${isFav ? `<button type="button" onclick="toggleFavorite('${d.id}', event)" title="Remove from saved" class="text-xs px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">♥</button>` : ''}
+              ${isFav ? `<button type="button" onclick="toggleFavorite('${d.id}', event)" class="text-xs px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/30 font-bold">♥</button>` : ''}
               ${rating ? `<span class="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-extrabold">${rating}★</span>` : ''}
             </div>
           </div>
@@ -1807,13 +2444,14 @@
     }
 
     function updateFilterIndicatorUI() {
+      const dict = t();
       const count = getActiveFilterCount();
       const labelEl = document.getElementById('filterBtnLabel');
       const toggleBtn = document.getElementById('filterDrawerToggleBtn');
       const chipsBar = document.getElementById('activeFilterChipsBar');
 
       if (labelEl) {
-        labelEl.textContent = count > 0 ? `Filters (${count})` : 'Filters';
+        labelEl.textContent = count > 0 ? dict.filtersCount(count) : dict.filtersLabel;
       }
       if (toggleBtn) {
         toggleBtn.className = count > 0 || isFilterDrawerOpen
@@ -1830,21 +2468,23 @@
 
       const chips = [];
       if (currentCategory !== 'all') {
-        const catMap = { neat: '🥃 Neat Spirits', cocktail: '🍸 Cocktails' };
+        const catMap = { neat: dict.catNeat, cocktail: dict.catCocktail };
         chips.push(`<button type="button" onclick="setCategoryFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1">${catMap[currentCategory]} <span>×</span></button>`);
       }
       if (currentSpirit !== 'all') {
-        chips.push(`<button type="button" onclick="setSpiritFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1">${currentSpirit} <span>×</span></button>`);
+        const baseName = dict.baseLabels[currentSpirit] || currentSpirit;
+        chips.push(`<button type="button" onclick="setSpiritFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/35 flex items-center gap-1">${baseName} <span>×</span></button>`);
       }
       if (currentAbv !== 'all') {
-        const abvMap = { zero: '🚫 0% Alcohol-Free', light: '🍃 Light ABV', medium: '⚖️ Medium ABV', high: '🔥 High ABV' };
+        const abvMap = { zero: dict.abvZero, light: dict.abvLight, medium: dict.abvMedium, high: dict.abvHigh };
         chips.push(`<button type="button" onclick="setAbvFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 flex items-center gap-1">${abvMap[currentAbv]} <span>×</span></button>`);
       }
       if (currentOccasion !== 'all') {
-        chips.push(`<button type="button" onclick="setOccasionFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/35 flex items-center gap-1">${OCCASION_META[currentOccasion].shortLabel} <span>×</span></button>`);
+        chips.push(`<button type="button" onclick="setOccasionFilter('all')" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/35 flex items-center gap-1">${dict.occasions[currentOccasion].shortLabel} <span>×</span></button>`);
       }
       if (showSavedOnly) {
-        chips.push(`<button type="button" onclick="toggleSavedOnly()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35 flex items-center gap-1">♥ Saved Only <span>×</span></button>`);
+        const savedChipText = currentLang === 'el' ? '♥ Μόνο Αγαπημένα' : '♥ Saved Only';
+        chips.push(`<button type="button" onclick="toggleSavedOnly()" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/35 flex items-center gap-1">${savedChipText} <span>×</span></button>`);
       }
 
       chipsBar.innerHTML = chips.join('');
@@ -1947,7 +2587,6 @@
           <button
             type="button"
             onclick="rateDrink('${drinkId}', ${s}, event)"
-            title="Rate ${s} star${s > 1 ? 's' : ''}"
             class="text-sm leading-none px-0.5 py-0.5 transition transform active:scale-125 ${filled ? 'text-amber-400' : 'text-zinc-600 hover:text-amber-300'}"
           >★</button>
         `;
@@ -1956,17 +2595,22 @@
     }
 
     function renderDrinkCardHTML(d, isTopHero) {
+      const dict = t();
       const isFav = favoriteIds.includes(d.id);
       const rating = userRatings[d.id];
       const estStars = computePredictedStars(d.match);
+      const catLabel = getDrinkCategoryLabel(d);
+      const baseLabel = getDrinkBaseLabel(d);
+
       const occasionBadges = d.occasions.map(occKey => {
-        const meta = OCCASION_META[occKey];
-        if (!meta) return '';
-        return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${meta.badgeClass}">${meta.shortLabel}</span>`;
+        const occMeta = dict.occasions[occKey];
+        const badgeCls = OCCASION_BADGE_CLASSES[occKey] || 'bg-zinc-800 text-zinc-300 border-zinc-700';
+        if (!occMeta) return '';
+        return `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${occMeta.shortLabel}</span>`;
       }).join('');
 
       const abvBadge = d.abv === 0
-        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">0% Alcohol-Free</span>`
+        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">${dict.zeroAbvPill}</span>`
         : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-300">${d.abv}% ABV</span>`;
 
       const containerClass = isTopHero
@@ -1977,23 +2621,22 @@
 
       return `
         <article class="${containerClass}">
-          <!-- Top Badges Row: Rank/Format + % Match + Est. ★ + Favorite Heart -->
+          <!-- Top Badges Row -->
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${isTopHero
-                ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950">★ #1 Top Pick</span>`
-                : `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${d.categoryLabel}</span>`
+                ? `<span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-400 text-zinc-950">${dict.topPickBadge}</span>`
+                : `<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300">${catLabel}</span>`
               }
-              ${rating ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300">You: ${rating}★</span>` : ''}
+              ${rating ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300">${dict.youRatedBadge(rating)}</span>` : ''}
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-xs font-black ${matchColor}">${d.match}% Match</span>
-              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300" title="Estimated enjoyment score before ordering">Est. ${estStars}★</span>
+              <span class="text-xs font-black ${matchColor}">${d.match}${dict.matchSuffix}</span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300">${dict.estPrefix} ${estStars}★</span>
               <button
                 type="button"
                 onclick="toggleFavorite('${d.id}', event)"
-                aria-label="${isFav ? 'Remove from favorites' : 'Save to favorites'}"
                 class="w-7 h-7 rounded-full border flex items-center justify-center text-sm transition active:scale-90 ${isFav ? 'bg-rose-500/20 border-rose-500/50 text-rose-400' : 'bg-zinc-950/90 border-zinc-800 text-zinc-400 hover:text-rose-300 hover:border-rose-500/40'}"
               >
                 ${isFav ? '♥' : '♡'}
@@ -2009,15 +2652,15 @@
             <div class="flex-1 min-w-0">
               <h3 class="text-sm font-extrabold text-white leading-snug">${d.name}</h3>
               <p class="text-[11px] text-amber-300/90 font-semibold mt-0.5">
-                ${isTopHero ? `${d.categoryLabel} • ` : ''}Base: ${d.baseSpirit}
+                ${isTopHero ? `${catLabel} • ` : ''}${dict.basePrefix} ${baseLabel}
               </p>
 
               <!-- Tasting Notes -->
-              <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">${d.notes}</p>
+              <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">${getDrinkNotes(d)}</p>
 
               <!-- Key Ingredients -->
               <div class="mt-2 bg-zinc-950/75 border border-zinc-800/80 rounded-xl px-2.5 py-1.5 text-[11px] text-zinc-300 leading-snug">
-                <span class="font-bold text-amber-400">🧪 Ingredients:</span> ${d.ingredients}
+                <span class="font-bold text-amber-400">${dict.ingredientsPrefix}</span> ${getDrinkIngredients(d)}
               </div>
 
               <!-- Occasion & ABV Pills -->
@@ -2028,10 +2671,10 @@
             </div>
           </div>
 
-          <!-- Footer Row: Quick Star Rating + Open in Taste Predictor -->
+          <!-- Footer Row -->
           <div class="mt-3 pt-2.5 border-t border-zinc-800/80 flex items-center justify-between gap-2">
             <div class="flex items-center gap-1">
-              <span class="text-[10px] font-semibold text-zinc-400 mr-0.5">Rate:</span>
+              <span class="text-[10px] font-semibold text-zinc-400 mr-0.5">${dict.ratePrefix}</span>
               <div class="flex items-center bg-zinc-950/90 border border-zinc-800 rounded-lg px-1.5 py-0.5">
                 ${renderStarRatingRow(d.id, rating)}
               </div>
@@ -2042,7 +2685,7 @@
               onclick="openInPredictor('${d.id}')"
               class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-[11px] font-extrabold flex items-center gap-1 transition active:scale-95"
             >
-              <span>Predict &amp; Serve</span>
+              <span>${dict.predictServeBtn}</span>
               <span>→</span>
             </button>
           </div>
@@ -2051,9 +2694,10 @@
     }
 
     function renderRecommendations() {
+      const dict = t();
       const savedToggleBtn = document.getElementById('savedOnlyToggleBtn');
       if (savedToggleBtn) {
-        savedToggleBtn.textContent = `${showSavedOnly ? '♥' : '♡'} Saved Only (${favoriteIds.length})`;
+        savedToggleBtn.textContent = dict.savedOnly(showSavedOnly, favoriteIds.length);
         savedToggleBtn.className = showSavedOnly
           ? 'px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/50 text-[11px] font-bold text-rose-300 transition'
           : 'px-3 py-1.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-bold text-zinc-300 hover:border-rose-500/40 transition';
@@ -2074,13 +2718,15 @@
         .filter(d => !showSavedOnly || favoriteIds.includes(d.id))
         .filter(d => {
           if (!query) return true;
-          const occasionText = d.occasions.map(o => OCCASION_META[o]?.label || o).join(' ').toLowerCase();
+          const occasionText = d.occasions.map(o => `${I18N.en.occasions[o]?.label || ''} ${I18N.el.occasions[o]?.label || ''}`).join(' ').toLowerCase();
           return (
             d.name.toLowerCase().includes(query) ||
             d.notes.toLowerCase().includes(query) ||
+            (d.notes_el && d.notes_el.toLowerCase().includes(query)) ||
             d.ingredients.toLowerCase().includes(query) ||
+            (d.ingredients_el && d.ingredients_el.toLowerCase().includes(query)) ||
             d.baseSpirit.toLowerCase().includes(query) ||
-            d.categoryLabel.toLowerCase().includes(query) ||
+            (I18N.el.baseLabels[d.baseSpirit] && I18N.el.baseLabels[d.baseSpirit].toLowerCase().includes(query)) ||
             occasionText.includes(query)
           );
         })
@@ -2089,7 +2735,7 @@
 
       const hasActiveFilters = getActiveFilterCount() > 0 || query.length > 0;
 
-      document.getElementById('activeFilterCount').textContent = `Showing ${scored.length} of ${DRINKS.length} drinks`;
+      document.getElementById('activeFilterCount').textContent = dict.showingCount(scored.length, DRINKS.length);
       document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasActiveFilters);
       updateFilterIndicatorUI();
 
@@ -2100,14 +2746,14 @@
         topContainer.innerHTML = `
           <div class="p-6 text-center space-y-2.5 bg-zinc-900 rounded-2xl border border-zinc-800">
             <div class="text-2xl">🍸</div>
-            <p class="text-xs font-bold text-zinc-200">No drinks match your current search or filters.</p>
-            <p class="text-[11px] text-zinc-400">Try clearing a filter or searching by ingredient, spirit, or mood.</p>
+            <p class="text-xs font-bold text-zinc-200">${dict.emptyTitle}</p>
+            <p class="text-[11px] text-zinc-400">${dict.emptyBody}</p>
             <button
               type="button"
               onclick="resetAllDiscoverFilters()"
               class="mt-1 px-4 py-2 rounded-xl bg-amber-500 text-zinc-950 text-xs font-extrabold transition"
             >
-              Reset All Filters
+              ${dict.emptyBtn}
             </button>
           </div>
         `;
@@ -2123,8 +2769,9 @@
     function populatePredictorSelect() {
       const sel = document.getElementById('predictorDrinkSelect');
       if (!sel) return;
+      const dict = t();
       sel.innerHTML = DRINKS.map(d =>
-        `<option value="${d.id}">${d.icon} ${d.name} (${d.categoryLabel} • ${d.abv === 0 ? '0% ABV' : d.abv + '% ABV'})</option>`
+        `<option value="${d.id}">${d.icon} ${d.name} (${getDrinkCategoryLabel(d)} • ${d.abv === 0 ? dict.zeroAbvPill : d.abv + '% ABV'})</option>`
       ).join('');
       sel.value = selectedDrinkId;
     }
@@ -2170,6 +2817,7 @@
     }
 
     function renderPrediction() {
+      const dict = t();
       const drink = DRINKS.find(d => d.id === selectedDrinkId) || DRINKS[0];
       const adjustedVec = { ...drink.vector };
 
@@ -2191,81 +2839,81 @@
       const baseStar = computePredictedStars(baseMatch);
       const delta = (parseFloat(starScore) - parseFloat(baseStar)).toFixed(1);
 
-      document.getElementById('predTypeBadge').textContent = drink.categoryLabel;
+      document.getElementById('predTypeBadge').textContent = getDrinkCategoryLabel(drink);
       document.getElementById('predDrinkTitle').textContent = drink.name;
-      document.getElementById('predDrinkMeta').textContent = `Base: ${drink.baseSpirit} • ${drink.abv === 0 ? '0% Alcohol-Free' : drink.abv + '% ABV'} • ${drink.ingredients}`;
+      document.getElementById('predDrinkMeta').textContent = `${dict.basePrefix} ${getDrinkBaseLabel(drink)} • ${drink.abv === 0 ? dict.zeroAbvPill : drink.abv + '% ABV'} • ${getDrinkIngredients(drink)}`;
       document.getElementById('predStarScore').textContent = starScore;
-      document.getElementById('predConfidence').textContent = `${adjustedMatch}% Taste Match`;
+      document.getElementById('predConfidence').textContent = `${adjustedMatch}${dict.tasteMatchSuffix}`;
 
-      // Update Favorite Heart Button in Predictor
+      // Favorite Heart Button
       const isFav = favoriteIds.includes(drink.id);
       const heartBtn = document.getElementById('predHeartBtn');
-      heartBtn.textContent = isFav ? '♥ Saved' : '♡ Save';
+      heartBtn.textContent = isFav ? dict.savedHeart : dict.saveHeart;
       heartBtn.className = isFav
         ? 'px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/50 text-xs font-bold text-rose-300 transition'
         : 'px-2 py-0.5 rounded-md bg-zinc-950/80 border border-zinc-800 text-xs font-bold text-zinc-300 hover:border-rose-500/50 transition';
 
-      // Update User Rating Logger in Predictor
+      // User Rating Logger
       const currentRating = userRatings[drink.id];
       const ratingBadge = document.getElementById('predUserRatingBadge');
       const comparisonPill = document.getElementById('predComparisonPill');
       document.getElementById('predStarPicker').innerHTML = renderStarRatingRow(drink.id, currentRating);
 
       if (currentRating) {
-        ratingBadge.textContent = `Your Rating: ${currentRating}.0 ★`;
+        ratingBadge.textContent = dict.yourRatingBadge(currentRating);
         ratingBadge.className = 'text-[10px] font-extrabold text-sky-400';
         const diff = (currentRating - parseFloat(starScore)).toFixed(1);
         if (Math.abs(diff) <= 0.4) {
-          comparisonPill.textContent = 'Spot-on prediction!';
+          comparisonPill.textContent = dict.spotOnPred;
           comparisonPill.className = 'text-[10px] font-bold text-emerald-400 text-right';
         } else if (diff > 0) {
-          comparisonPill.textContent = `+${diff}★ higher than predicted`;
+          comparisonPill.textContent = dict.higherPred(diff);
           comparisonPill.className = 'text-[10px] font-bold text-amber-300 text-right';
         } else {
-          comparisonPill.textContent = `${diff}★ lower than predicted`;
+          comparisonPill.textContent = dict.lowerPred(diff);
           comparisonPill.className = 'text-[10px] font-bold text-rose-300 text-right';
         }
       } else {
-        ratingBadge.textContent = 'Not rated yet';
+        ratingBadge.textContent = dict.notRatedYet;
         ratingBadge.className = 'text-[10px] font-semibold text-zinc-400';
-        comparisonPill.textContent = 'Tap ★ to update your profile';
+        comparisonPill.textContent = dict.tapStarHint;
         comparisonPill.className = 'text-[10px] font-semibold text-zinc-400 text-right';
       }
 
       // Serve Delta Badge
       const deltaBadge = document.getElementById('serveDeltaBadge');
       if (currentServeMode === 'neat') {
-        deltaBadge.textContent = 'Standard Serve';
+        deltaBadge.textContent = dict.serveStandard;
         deltaBadge.className = 'text-[11px] font-bold text-zinc-400';
       } else if (parseFloat(delta) > 0) {
-        deltaBadge.textContent = `+${delta} ★ Rating Boost!`;
+        deltaBadge.textContent = dict.serveBoost(delta);
         deltaBadge.className = 'text-[11px] font-bold text-emerald-400';
       } else if (parseFloat(delta) < 0) {
-        deltaBadge.textContent = `${delta} ★ Rating Drop`;
+        deltaBadge.textContent = dict.serveDrop(delta);
         deltaBadge.className = 'text-[11px] font-bold text-rose-400';
       } else {
-        deltaBadge.textContent = '0.0 ★ Neutral Shift';
+        deltaBadge.textContent = dict.serveNeutral;
         deltaBadge.className = 'text-[11px] font-bold text-amber-400';
       }
 
-      // Honest Verdict + Direct Alternative Recommendation when score is low (< 3.2★)
+      // Honest Verdict + Direct Alternative Recommendation
       const verdictEl = document.getElementById('predVerdictText');
       const altBtn = document.getElementById('predAlternativeBtn');
       const numericStars = parseFloat(starScore);
 
       if (numericStars >= 4.0) {
-        verdictEl.textContent = `Great match for you: ${drink.name} lines up closely with the flavors you enjoy most.`;
+        verdictEl.textContent = dict.verdictHigh(drink.name);
         altBtn.classList.add('hidden');
       } else if (numericStars >= 3.2) {
-        verdictEl.textContent = `Decent fit: Most notes match your profile, though one or two flavors stand out stronger than usual. Try testing a serving style below.`;
+        verdictEl.textContent = dict.verdictMid;
         altBtn.classList.add('hidden');
       } else {
         const bestAlt = getBestAlternativeDrink(drink.id);
-        verdictEl.textContent = `Probably not your style (${starScore}★): The key flavors in ${drink.name} are quite far from your Taste Profile.`;
+        verdictEl.textContent = dict.verdictLow(drink.name, starScore);
         if (bestAlt) {
           const altStars = computePredictedStars(bestAlt.match);
           altBtn.innerHTML = `
-            <span>👉 Try ${bestAlt.icon} ${bestAlt.name} instead (${altStars}★ • ${bestAlt.match}% match)</span>
+            <span>${dict.tryInsteadBtn(bestAlt.icon, bestAlt.name, altStars, bestAlt.match)}</span>
             <span>→</span>
           `;
           altBtn.onclick = () => openInPredictor(bestAlt.id);
@@ -2278,19 +2926,19 @@
       const legendEl = document.getElementById('compareUserLegend');
       if (legendEl) {
         legendEl.innerHTML = hasLearnedShift()
-          ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Your Updated Profile`
-          : `<span class="w-2 h-2 rounded-full bg-amber-400"></span> Your Profile`;
+          ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span> ${dict.yourUpdatedLegend}`
+          : `<span class="w-2 h-2 rounded-full bg-amber-400"></span> ${dict.yourProfileLegend}`;
       }
 
       drawRadar('compareRadarSvg', effectiveUserDNA, adjustedVec, 'drink');
 
-      // Clear, accurate 4-tier difference labels using intensity words (no percentages)
+      // 4-Tier Flavor-by-Flavor Breakdown
       const dims = [
-        { key: 'sweet', label: 'Sweetness' },
-        { key: 'acid', label: 'Acidity / Citrus' },
-        { key: 'bitter', label: 'Bitterness' },
-        { key: 'smoke', label: 'Smokiness' },
-        { key: 'herbal', label: 'Herbal / Botanical' }
+        { key: 'sweet', label: dict.sliderSweet.replace(/^[^\s]+\s/, '') },
+        { key: 'acid', label: dict.sliderAcid.replace(/^[^\s]+\s/, '') },
+        { key: 'bitter', label: dict.sliderBitter.replace(/^[^\s]+\s/, '') },
+        { key: 'smoke', label: dict.sliderSmoke.replace(/^[^\s]+\s/, '') },
+        { key: 'herbal', label: dict.sliderHerbal.replace(/^[^\s]+\s/, '') }
       ];
 
       document.getElementById('attributionBars').innerHTML = dims.map(dim => {
@@ -2304,19 +2952,19 @@
         let barColor = '';
 
         if (diff <= 15) {
-          badgeText = 'Spot-on match';
+          badgeText = dict.tierSpotOn;
           badgeColor = 'text-emerald-400';
           barColor = 'bg-emerald-500';
         } else if (diff <= 30) {
-          badgeText = 'Close fit';
+          badgeText = dict.tierClose;
           badgeColor = 'text-sky-400';
           barColor = 'bg-sky-500';
         } else if (diff <= 50) {
-          badgeText = 'Noticeable difference';
+          badgeText = dict.tierNoticeable;
           badgeColor = 'text-amber-400';
           barColor = 'bg-amber-500';
         } else {
-          badgeText = 'Big difference';
+          badgeText = dict.tierBig;
           badgeColor = 'text-rose-400';
           barColor = 'bg-rose-500';
         }
@@ -2324,7 +2972,7 @@
         return `
           <div>
             <div class="flex justify-between items-center text-[11px] mb-1 gap-2">
-              <span class="text-zinc-300 font-medium">${dim.label} <span class="text-zinc-400">(You: ${getLevelLabelForScore(userVal)} • Drink: ${getLevelLabelForScore(drinkVal)})</span></span>
+              <span class="text-zinc-300 font-medium">${dim.label} <span class="text-zinc-400">${dict.youVsDrink(getLevelLabelForScore(userVal), getLevelLabelForScore(drinkVal))}</span></span>
               <span class="font-extrabold shrink-0 ${badgeColor}">${badgeText}</span>
             </div>
             <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
@@ -2354,12 +3002,9 @@
 
     // Initialize App on Load
     loadPersistedState();
-    syncSlidersToBaseDNA();
-    syncQuizUI();
-    populatePredictorSelect();
     bindHorizontalWheelScroll();
     window.addEventListener('resize', updateAllScrollArrows);
-    updateDNA(false);
+    setLanguage(currentLang, false);
     requestAnimationFrame(updateAllScrollArrows);
   </script>
 </body>
