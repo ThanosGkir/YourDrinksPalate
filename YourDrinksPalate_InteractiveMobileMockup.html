@@ -31,6 +31,50 @@
     .toast-anim {
       animation: fadeSlideUp 0.22s ease-out forwards;
     }
+    /* Sleek 5-Stop Stepped Range Slider */
+    input[type="range"].stepped-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].stepped-slider:focus {
+      outline: none;
+    }
+    input[type="range"].stepped-slider::-webkit-slider-runnable-track {
+      height: 24px;
+      background: transparent;
+    }
+    input[type="range"].stepped-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      border: 3px solid #18181b;
+      box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.7), 0 2px 6px rgba(0, 0, 0, 0.65);
+      margin-top: 3px;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    input[type="range"].stepped-slider:hover::-webkit-slider-thumb,
+    input[type="range"].stepped-slider:active::-webkit-slider-thumb {
+      transform: scale(1.14);
+      background: #f59e0b;
+    }
+    input[type="range"].stepped-slider::-moz-range-track {
+      height: 24px;
+      background: transparent;
+    }
+    input[type="range"].stepped-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      border: 3px solid #18181b;
+      box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.7), 0 2px 6px rgba(0, 0, 0, 0.65);
+      transition: transform 0.12s ease;
+    }
   </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-zinc-100">
@@ -145,280 +189,322 @@
     <main id="mainScrollArea" class="flex-1 min-h-0 overflow-y-auto no-scrollbar pb-28">
 
       <!-- ==================== TAB 1: 1. TASTE PROFILE ==================== -->
-      <section id="tab-dna" class="p-5 space-y-4">
+      <section id="tab-dna" class="p-4 space-y-3.5">
 
-        <!-- Collapsed Quick Taste Quiz Button (Shown after completing or minimizing quiz) -->
+        <!-- Collapsed Quick Taste Quiz Bar -->
         <button
           type="button"
           id="quizCollapsedBtn"
           onclick="setQuizCollapsed(false)"
-          class="hidden w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-zinc-900 to-zinc-900 hover:border-amber-400 border border-amber-500/40 flex items-center justify-between gap-2 transition active:scale-[0.99]"
+          class="hidden w-full py-2.5 px-3.5 rounded-2xl bg-zinc-900/90 hover:bg-zinc-900 hover:border-amber-400/60 border border-amber-500/35 flex items-center justify-between gap-2 transition active:scale-[0.99]"
         >
-          <span class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-            <span>✨ Retake Quick Taste Quiz</span>
+          <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+            <span>✨ Quick Taste Quiz</span>
           </span>
-          <span id="quizCollapsedBadge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">
-            ✓ Applied
+          <span id="quizCollapsedBadge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-bold">
+            ✓ Applied • Retake
           </span>
         </button>
 
-        <!-- Expanded 3-Question Quick Taste Quiz -->
-        <div id="quizExpandedCard" class="bg-gradient-to-br from-amber-500/15 via-zinc-900 to-zinc-900 border border-amber-500/35 rounded-2xl p-4 space-y-3">
+        <!-- Compact 1-Question-at-a-Time Quick Taste Quiz -->
+        <div id="quizExpandedCard" class="bg-gradient-to-br from-amber-500/12 via-zinc-900 to-zinc-900 border border-amber-500/30 rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider font-extrabold text-amber-400">30-Second Setup</span>
-              <h2 class="text-sm font-extrabold text-white">Quick Taste Quiz</h2>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span id="quizStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 font-semibold">
-                0/3 answered
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold text-amber-300">✨ Quick Taste Quiz</span>
+              <span id="quizStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 font-semibold">
+                Step 1 of 3
               </span>
-              <button
-                type="button"
-                onclick="setQuizCollapsed(true)"
-                class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold transition"
-              >
-                Minimize
-              </button>
             </div>
+            <button
+              type="button"
+              onclick="setQuizCollapsed(true)"
+              class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800/90 hover:bg-zinc-700 text-zinc-300 font-semibold transition"
+            >
+              Hide
+            </button>
           </div>
 
-          <!-- Question 1: Morning Cup -->
-          <div class="space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">1. Morning cup?</p>
+          <!-- Step 1: Morning Cup -->
+          <div id="quiz-step-0" class="quiz-step space-y-1.5">
+            <p class="text-xs font-semibold text-zinc-200">1. How do you take your morning cup?</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
               <button type="button" data-q="coffee" data-val="latte" onclick="answerQuiz('coffee', 'latte')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🥛 Sweet &amp; creamy latte
+                🥛 Sweet &amp; creamy
               </button>
               <button type="button" data-q="coffee" data-val="espresso" onclick="answerQuiz('coffee', 'espresso')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
                 ☕ Black espresso
               </button>
               <button type="button" data-q="coffee" data-val="campfire" onclick="answerQuiz('coffee', 'campfire')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🔥 Dark campfire-roast
+                🔥 Dark smoky roast
               </button>
             </div>
           </div>
 
-          <!-- Question 2: Favorite Snack -->
-          <div class="space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">2. Favorite snack?</p>
+          <!-- Step 2: Favorite Snack -->
+          <div id="quiz-step-1" class="quiz-step hidden space-y-1.5">
+            <p class="text-xs font-semibold text-zinc-200">2. Pick a favorite snack flavor:</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
               <button type="button" data-q="snack" data-val="fruit" onclick="answerQuiz('snack', 'fruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🍯 Fresh fruit tart or honey
+                🍯 Fruit &amp; honey
               </button>
               <button type="button" data-q="snack" data-val="darkchoco" onclick="answerQuiz('snack', 'darkchoco')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🍫 75%+ dark chocolate
+                🍫 Dark chocolate
               </button>
               <button type="button" data-q="snack" data-val="bbq" onclick="answerQuiz('snack', 'bbq')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🍖 Smoked BBQ &amp; spices
+                🍖 Smoked BBQ
               </button>
             </div>
           </div>
 
-          <!-- Question 3: Fresh Note -->
-          <div class="space-y-1.5">
-            <p class="text-xs font-semibold text-zinc-200">3. Fresh note?</p>
+          <!-- Step 3: Fresh Note -->
+          <div id="quiz-step-2" class="quiz-step hidden space-y-1.5">
+            <p class="text-xs font-semibold text-zinc-200">3. Which fresh note appeals most?</p>
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
               <button type="button" data-q="fresh" data-val="grapefruit" onclick="answerQuiz('fresh', 'grapefruit')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🍋 Tart grapefruit &amp; lime
+                🍋 Tart grapefruit
               </button>
               <button type="button" data-q="fresh" data-val="orange" onclick="answerQuiz('fresh', 'orange')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🍊 Sweet ripe orange
+                🍊 Sweet orange
               </button>
               <button type="button" data-q="fresh" data-val="herbs" onclick="answerQuiz('fresh', 'herbs')" class="quiz-btn py-2 px-1.5 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-300 font-semibold leading-tight text-center transition hover:border-zinc-600">
-                🌿 Rosemary, basil &amp; herbs
+                🌿 Fresh herbs
               </button>
             </div>
           </div>
 
-          <button
-            type="button"
-            onclick="setQuizCollapsed(true, true)"
-            class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition"
-          >
-            Done &amp; Shrink Quiz ↑
-          </button>
+          <!-- Stepper Dots & Navigation -->
+          <div class="flex items-center justify-between pt-0.5">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="setQuizStep(0)" aria-label="Question 1" class="quiz-dot w-5 h-1.5 rounded-full bg-amber-400 transition"></button>
+              <button type="button" onclick="setQuizStep(1)" aria-label="Question 2" class="quiz-dot w-2 h-1.5 rounded-full bg-zinc-700 transition"></button>
+              <button type="button" onclick="setQuizStep(2)" aria-label="Question 3" class="quiz-dot w-2 h-1.5 rounded-full bg-zinc-700 transition"></button>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button type="button" id="quizPrevBtn" onclick="stepQuiz(-1)" class="hidden text-zinc-400 hover:text-zinc-200 font-semibold">← Back</button>
+              <button type="button" id="quizNextBtn" onclick="stepQuiz(1)" class="text-amber-300 hover:text-amber-200 font-bold">Next →</button>
+            </div>
+          </div>
         </div>
 
-        <!-- Live Taste Shape & Plain-English Profile Learning Card -->
-        <div class="bg-gradient-to-br from-zinc-900 to-zinc-900/50 border border-zinc-800 rounded-2xl p-4">
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Your Taste Profile</span>
-            <span id="dnaSummaryBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-semibold">Sweet &amp; Citrus</span>
+        <!-- Unified Taste Profile Card (Radar + Sleek 5-Stop Stepped Sliders) -->
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider font-bold text-amber-400">Your Taste Profile</span>
+              <p class="text-[11px] text-zinc-400">Slide each flavor across 5 levels</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="dnaSummaryBadge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-200 font-semibold">Sweet &amp; Citrus</span>
+              <button
+                type="button"
+                onclick="resetSlidersToDefault()"
+                title="Reset flavors to default"
+                class="px-2 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-[10px] font-bold text-zinc-400 hover:text-zinc-200 transition"
+              >
+                Reset
+              </button>
+            </div>
           </div>
-          <p class="text-xs text-zinc-400">Your flavor preferences update live as you take the quiz, adjust flavor levels, or rate drinks.</p>
 
-          <!-- Live Radar Chart -->
-          <div class="mt-2 mb-1 flex justify-center">
-            <svg id="dnaRadarSvg" width="220" height="198" viewBox="0 0 220 205"></svg>
+          <!-- Compact Live Radar Chart -->
+          <div class="flex justify-center">
+            <svg id="dnaRadarSvg" width="195" height="175" viewBox="0 0 220 205"></svg>
           </div>
 
           <!-- Radar Legend (Shown when Ratings/Favorites refine the profile) -->
-          <div id="dnaRadarLegend" class="hidden flex items-center justify-center gap-4 text-[10px] mb-2.5 py-1 px-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800/80">
+          <div id="dnaRadarLegend" class="hidden flex items-center justify-center gap-4 text-[10px] py-1 px-2.5 rounded-lg bg-zinc-950/70 border border-zinc-800/80">
             <span class="flex items-center gap-1.5 text-amber-400 font-semibold">
               <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Base Settings
             </span>
             <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
-              <span class="w-3 border-t-2 border-dashed border-emerald-400"></span> Adjusted From Ratings
+              <span class="w-3 border-t-2 border-dashed border-emerald-400"></span> Learned From Ratings
             </span>
           </div>
 
           <!-- Plain-English Profile Learning Explanation Box -->
-          <div id="profileLearningBox" class="hidden mt-2 bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold text-emerald-300 flex items-center gap-1.5">
-                <span>✨ How Your Ratings Updated Your Profile</span>
-              </span>
-            </div>
+          <div id="profileLearningBox" class="hidden bg-emerald-500/10 border border-emerald-500/35 rounded-xl p-2.5 space-y-1.5">
+            <span class="text-[10px] font-extrabold text-emerald-300 block">✨ Updated From Your Ratings</span>
             <p id="profileLearningText" class="text-[11px] text-zinc-200 leading-relaxed"></p>
-            <div id="profileShiftChips" class="flex flex-wrap gap-1.5 pt-0.5"></div>
+            <div id="profileShiftChips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Quick Palate Presets with Desktop Scroll Arrows -->
-          <div class="mt-3">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">Or Pick a Quick Style</span>
-            <div class="flex items-center gap-1.5 w-full">
-              <button
-                type="button"
-                id="presetStrip-left"
-                onclick="scrollFilterRow('presetStrip', -165)"
-                aria-label="Scroll styles left"
-                class="w-7 h-7 shrink-0 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400 hover:text-amber-300 flex items-center justify-center text-base font-bold leading-none transition disabled:opacity-25 disabled:pointer-events-none select-none"
-              >‹</button>
-              <div
-                id="presetStrip"
-                onscroll="updateScrollArrows('presetStrip')"
-                class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
-              >
-                <button type="button" onclick="applyPreset(25, 25, 75, 100, 50)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition">🔥 Peat &amp; Bitter</button>
-                <button type="button" onclick="applyPreset(75, 75, 25, 0, 50)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition">🍋 Citrus &amp; Sweet</button>
-                <button type="button" onclick="applyPreset(25, 75, 50, 0, 100)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition">🌿 Botanical Fresh</button>
-                <button type="button" onclick="applyPreset(75, 25, 50, 50, 25)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition">🥃 Aged Sipper</button>
-                <button type="button" onclick="applyPreset(50, 100, 25, 0, 75)" class="shrink-0 text-[11px] px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition">☀️ Summer Spritz</button>
+          <!-- Quick Style Presets Strip -->
+          <div class="flex items-center gap-1.5 w-full">
+            <button
+              type="button"
+              id="presetStrip-left"
+              onclick="scrollFilterRow('presetStrip', -165)"
+              aria-label="Scroll styles left"
+              class="w-6 h-6 shrink-0 rounded-full bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-amber-400 flex items-center justify-center text-sm font-bold leading-none transition disabled:opacity-25 disabled:pointer-events-none select-none"
+            >‹</button>
+            <div
+              id="presetStrip"
+              onscroll="updateScrollArrows('presetStrip')"
+              class="min-w-0 flex-1 flex gap-1.5 overflow-x-auto no-scrollbar py-0.5 scroll-smooth"
+            >
+              <button type="button" onclick="applyPreset(25, 25, 75, 100, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🔥 Peat &amp; Bitter</button>
+              <button type="button" onclick="applyPreset(75, 75, 25, 0, 50)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🍋 Citrus &amp; Sweet</button>
+              <button type="button" onclick="applyPreset(25, 75, 50, 0, 100)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🌿 Botanical Fresh</button>
+              <button type="button" onclick="applyPreset(75, 25, 50, 50, 25)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">🥃 Aged Sipper</button>
+              <button type="button" onclick="applyPreset(50, 100, 25, 0, 75)" class="shrink-0 text-[11px] px-2.5 py-1 rounded-full bg-zinc-950 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition">☀️ Summer Spritz</button>
+            </div>
+            <button
+              type="button"
+              id="presetStrip-right"
+              onclick="scrollFilterRow('presetStrip', 165)"
+              aria-label="Scroll styles right"
+              class="w-6 h-6 shrink-0 rounded-full bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-amber-400 flex items-center justify-center text-sm font-bold leading-none transition disabled:opacity-25 disabled:pointer-events-none select-none"
+            >›</button>
+          </div>
+
+          <!-- 5 Sleek 5-Stop Stepped Sliders (None • Light • Medium • Strong • Intense) -->
+          <div class="pt-2 border-t border-zinc-800/80 space-y-3">
+            <!-- Sweetness -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-0.5">
+                <span class="font-medium text-zinc-200">🍯 Sweetness</span>
+                <span id="val-sweet" class="text-[11px] font-bold text-amber-400">Medium</span>
               </div>
+              <div class="relative h-6 flex items-center">
+                <div class="absolute inset-x-1.5 h-1.5 rounded-full bg-zinc-800 overflow-hidden pointer-events-none">
+                  <div id="fill-sweet" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150" style="width: 50%"></div>
+                </div>
+                <div class="absolute inset-x-1.5 flex justify-between items-center pointer-events-none">
+                  <span class="stop-dot-sweet w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-sweet w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-sweet w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-sweet w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-sweet w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                </div>
+                <input id="slider-sweet" type="range" min="0" max="4" step="1" value="2" aria-label="Sweetness level" oninput="onStepSliderInput('sweet', this.value)" class="stepped-slider relative z-10 w-full" />
+              </div>
+            </div>
+
+            <!-- Acidity / Citrus -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-0.5">
+                <span class="font-medium text-zinc-200">🍋 Acidity / Citrus</span>
+                <span id="val-acid" class="text-[11px] font-bold text-amber-400">Medium</span>
+              </div>
+              <div class="relative h-6 flex items-center">
+                <div class="absolute inset-x-1.5 h-1.5 rounded-full bg-zinc-800 overflow-hidden pointer-events-none">
+                  <div id="fill-acid" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150" style="width: 50%"></div>
+                </div>
+                <div class="absolute inset-x-1.5 flex justify-between items-center pointer-events-none">
+                  <span class="stop-dot-acid w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-acid w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-acid w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-acid w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-acid w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                </div>
+                <input id="slider-acid" type="range" min="0" max="4" step="1" value="2" aria-label="Acidity level" oninput="onStepSliderInput('acid', this.value)" class="stepped-slider relative z-10 w-full" />
+              </div>
+            </div>
+
+            <!-- Bitterness -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-0.5">
+                <span class="font-medium text-zinc-200">🍊 Bitterness</span>
+                <span id="val-bitter" class="text-[11px] font-bold text-amber-400">Light</span>
+              </div>
+              <div class="relative h-6 flex items-center">
+                <div class="absolute inset-x-1.5 h-1.5 rounded-full bg-zinc-800 overflow-hidden pointer-events-none">
+                  <div id="fill-bitter" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150" style="width: 25%"></div>
+                </div>
+                <div class="absolute inset-x-1.5 flex justify-between items-center pointer-events-none">
+                  <span class="stop-dot-bitter w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-bitter w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-bitter w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-bitter w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-bitter w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                </div>
+                <input id="slider-bitter" type="range" min="0" max="4" step="1" value="1" aria-label="Bitterness level" oninput="onStepSliderInput('bitter', this.value)" class="stepped-slider relative z-10 w-full" />
+              </div>
+            </div>
+
+            <!-- Smokiness / Peat -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-0.5">
+                <span class="font-medium text-zinc-200">🔥 Smokiness / Peat</span>
+                <span id="val-smoke" class="text-[11px] font-bold text-amber-400">None</span>
+              </div>
+              <div class="relative h-6 flex items-center">
+                <div class="absolute inset-x-1.5 h-1.5 rounded-full bg-zinc-800 overflow-hidden pointer-events-none">
+                  <div id="fill-smoke" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150" style="width: 0%"></div>
+                </div>
+                <div class="absolute inset-x-1.5 flex justify-between items-center pointer-events-none">
+                  <span class="stop-dot-smoke w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-smoke w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-smoke w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-smoke w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-smoke w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                </div>
+                <input id="slider-smoke" type="range" min="0" max="4" step="1" value="0" aria-label="Smokiness level" oninput="onStepSliderInput('smoke', this.value)" class="stepped-slider relative z-10 w-full" />
+              </div>
+            </div>
+
+            <!-- Herbal & Botanical -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-0.5">
+                <span class="font-medium text-zinc-200">🌿 Herbal &amp; Botanical</span>
+                <span id="val-herbal" class="text-[11px] font-bold text-amber-400">Medium</span>
+              </div>
+              <div class="relative h-6 flex items-center">
+                <div class="absolute inset-x-1.5 h-1.5 rounded-full bg-zinc-800 overflow-hidden pointer-events-none">
+                  <div id="fill-herbal" class="h-full bg-gradient-to-r from-amber-500 to-orange-400 transition-all duration-150" style="width: 50%"></div>
+                </div>
+                <div class="absolute inset-x-1.5 flex justify-between items-center pointer-events-none">
+                  <span class="stop-dot-herbal w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-herbal w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-herbal w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+                  <span class="stop-dot-herbal w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                  <span class="stop-dot-herbal w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+                </div>
+                <input id="slider-herbal" type="range" min="0" max="4" step="1" value="2" aria-label="Herbal level" oninput="onStepSliderInput('herbal', this.value)" class="stepped-slider relative z-10 w-full" />
+              </div>
+            </div>
+
+            <!-- Subtle End-to-End Scale Anchor Hint -->
+            <div class="flex justify-between text-[10px] text-zinc-500 font-medium px-0.5 pt-0.5 select-none">
+              <span>None</span>
+              <span>Light</span>
+              <span>Medium</span>
+              <span>Strong</span>
+              <span>Intense</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Collapsible Rated & Saved Drinks Row -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl overflow-hidden">
+          <div
+            onclick="toggleHistoryDrawer()"
+            class="cursor-pointer px-4 py-3 flex items-center justify-between gap-2 hover:bg-zinc-900 transition"
+          >
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-bold text-zinc-200 truncate">📒 Rated &amp; Saved Drinks</span>
+              <span id="historyCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-amber-400 font-extrabold shrink-0">0</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="historySummarySubtitle" class="text-[10px] text-zinc-400">0 rated • 0 saved</span>
+              <span id="historyChevron" class="text-[10px] text-zinc-400 transition-transform">▼</span>
+            </div>
+          </div>
+
+          <div id="historyDrawerBody" class="hidden px-4 pb-3.5 pt-1 border-t border-zinc-800/70 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-zinc-400">Your ratings automatically refine recommendations.</span>
               <button
                 type="button"
-                id="presetStrip-right"
-                onclick="scrollFilterRow('presetStrip', 165)"
-                aria-label="Scroll styles right"
-                class="w-7 h-7 shrink-0 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400 hover:text-amber-300 flex items-center justify-center text-base font-bold leading-none transition disabled:opacity-25 disabled:pointer-events-none select-none"
-              >›</button>
+                id="historyResetBtn"
+                onclick="resetTastingHistory()"
+                class="hidden px-2 py-0.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[10px] text-rose-300 hover:bg-rose-500/20 font-bold transition"
+              >
+                Clear All
+              </button>
             </div>
+            <div id="tastingHistoryList" class="space-y-2"></div>
           </div>
-        </div>
-
-        <!-- 5-Level Scale Selector for Each Flavor (No Percentages) -->
-        <div class="bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-4 space-y-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xs font-extrabold text-white">🎛️ Fine-Tune Your Flavors</h3>
-              <span class="text-[10px] text-zinc-400">Pick 1 of 5 intensity levels per flavor</span>
-            </div>
-            <button
-              type="button"
-              onclick="resetSlidersToDefault()"
-              class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-[10px] font-bold text-zinc-300 transition"
-            >
-              Reset
-            </button>
-          </div>
-
-          <!-- Sweetness 5-Choice Scale -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-medium text-zinc-300">🍯 Sweetness (Rich / Caramel)</span>
-              <span id="val-sweet" class="text-amber-400 font-bold text-[11px]">Medium</span>
-            </div>
-            <div role="radiogroup" aria-label="Sweetness level" class="grid grid-cols-5 gap-1">
-              <button type="button" data-flavor="sweet" data-level="0" onclick="setFlavorLevel('sweet', 0)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">None</span></button>
-              <button type="button" data-flavor="sweet" data-level="25" onclick="setFlavorLevel('sweet', 25)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Light</span></button>
-              <button type="button" data-flavor="sweet" data-level="50" onclick="setFlavorLevel('sweet', 50)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Medium</span></button>
-              <button type="button" data-flavor="sweet" data-level="75" onclick="setFlavorLevel('sweet', 75)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Strong</span></button>
-              <button type="button" data-flavor="sweet" data-level="100" onclick="setFlavorLevel('sweet', 100)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Intense</span></button>
-            </div>
-          </div>
-
-          <!-- Acidity 5-Choice Scale -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-medium text-zinc-300">🍋 Acidity / Citrus (Crisp / Tart)</span>
-              <span id="val-acid" class="text-amber-400 font-bold text-[11px]">Medium</span>
-            </div>
-            <div role="radiogroup" aria-label="Acidity level" class="grid grid-cols-5 gap-1">
-              <button type="button" data-flavor="acid" data-level="0" onclick="setFlavorLevel('acid', 0)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">None</span></button>
-              <button type="button" data-flavor="acid" data-level="25" onclick="setFlavorLevel('acid', 25)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Light</span></button>
-              <button type="button" data-flavor="acid" data-level="50" onclick="setFlavorLevel('acid', 50)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Medium</span></button>
-              <button type="button" data-flavor="acid" data-level="75" onclick="setFlavorLevel('acid', 75)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Strong</span></button>
-              <button type="button" data-flavor="acid" data-level="100" onclick="setFlavorLevel('acid', 100)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Intense</span></button>
-            </div>
-          </div>
-
-          <!-- Bitterness 5-Choice Scale -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-medium text-zinc-300">🍊 Bitterness (Amaro / Oak Tannin)</span>
-              <span id="val-bitter" class="text-amber-400 font-bold text-[11px]">Light</span>
-            </div>
-            <div role="radiogroup" aria-label="Bitterness level" class="grid grid-cols-5 gap-1">
-              <button type="button" data-flavor="bitter" data-level="0" onclick="setFlavorLevel('bitter', 0)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">None</span></button>
-              <button type="button" data-flavor="bitter" data-level="25" onclick="setFlavorLevel('bitter', 25)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Light</span></button>
-              <button type="button" data-flavor="bitter" data-level="50" onclick="setFlavorLevel('bitter', 50)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Medium</span></button>
-              <button type="button" data-flavor="bitter" data-level="75" onclick="setFlavorLevel('bitter', 75)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Strong</span></button>
-              <button type="button" data-flavor="bitter" data-level="100" onclick="setFlavorLevel('bitter', 100)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Intense</span></button>
-            </div>
-          </div>
-
-          <!-- Smokiness 5-Choice Scale -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-medium text-zinc-300">🔥 Smokiness / Peat (Charred Oak)</span>
-              <span id="val-smoke" class="text-amber-400 font-bold text-[11px]">None</span>
-            </div>
-            <div role="radiogroup" aria-label="Smokiness level" class="grid grid-cols-5 gap-1">
-              <button type="button" data-flavor="smoke" data-level="0" onclick="setFlavorLevel('smoke', 0)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">None</span></button>
-              <button type="button" data-flavor="smoke" data-level="25" onclick="setFlavorLevel('smoke', 25)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Light</span></button>
-              <button type="button" data-flavor="smoke" data-level="50" onclick="setFlavorLevel('smoke', 50)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Medium</span></button>
-              <button type="button" data-flavor="smoke" data-level="75" onclick="setFlavorLevel('smoke', 75)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Strong</span></button>
-              <button type="button" data-flavor="smoke" data-level="100" onclick="setFlavorLevel('smoke', 100)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Intense</span></button>
-            </div>
-          </div>
-
-          <!-- Herbal 5-Choice Scale -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-medium text-zinc-300">🌿 Herbal &amp; Botanical (Spice / Anise)</span>
-              <span id="val-herbal" class="text-amber-400 font-bold text-[11px]">Medium</span>
-            </div>
-            <div role="radiogroup" aria-label="Herbal level" class="grid grid-cols-5 gap-1">
-              <button type="button" data-flavor="herbal" data-level="0" onclick="setFlavorLevel('herbal', 0)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">None</span></button>
-              <button type="button" data-flavor="herbal" data-level="25" onclick="setFlavorLevel('herbal', 25)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Light</span></button>
-              <button type="button" data-flavor="herbal" data-level="50" onclick="setFlavorLevel('herbal', 50)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Medium</span></button>
-              <button type="button" data-flavor="herbal" data-level="75" onclick="setFlavorLevel('herbal', 75)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Strong</span></button>
-              <button type="button" data-flavor="herbal" data-level="100" onclick="setFlavorLevel('herbal', 100)" class="flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 flex items-center justify-center transition"><span class="text-[11px] font-bold leading-tight">Intense</span></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Saved & Rated Drinks History Card -->
-        <div class="bg-zinc-900/75 border border-zinc-800/90 rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
-                <span>📒 Your Rated &amp; Saved Drinks</span>
-                <span id="historyCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-amber-400 font-extrabold">0</span>
-              </h3>
-              <p id="historySummarySubtitle" class="text-[10px] text-zinc-400 mt-0.5">0 rated • 0 saved — your ratings automatically refine recommendations.</p>
-            </div>
-            <button
-              type="button"
-              id="historyResetBtn"
-              onclick="resetTastingHistory()"
-              class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-[10px] text-rose-300 hover:bg-rose-500/20 font-bold transition"
-            >
-              Reset
-            </button>
-          </div>
-          <div id="tastingHistoryList" class="space-y-2"></div>
         </div>
 
         <button
@@ -1031,92 +1117,85 @@
     // Default Taste Profile on 5-Level Scale (Smokiness starts at None unless selected)
     const DEFAULT_DNA = { sweet: 50, acid: 50, bitter: 25, smoke: 0, herbal: 50 };
 
-    // Core User Profile State
+    // Core User Profile & Filter State
     let baseUserDNA = { ...DEFAULT_DNA };
     let effectiveUserDNA = { ...DEFAULT_DNA };
     let quizAnswers = { coffee: null, snack: null, fresh: null };
+    let activeQuizStep = 0;
     let isQuizCollapsed = false;
+    let isHistoryExpanded = false;
 
     let favoriteIds = [];
     let userRatings = {}; // { drinkId: 1..5 }
     let lastLearningReason = '';
 
-    // Discover Filter State
-    let isFilterDrawerOpen = false;
     let currentCategory = 'all';
     let currentSpirit = 'all';
     let currentAbv = 'all';
     let currentOccasion = 'all';
     let currentSearchQuery = '';
     let showSavedOnly = false;
+    let isFilterDrawerOpen = false;
 
-    // Predictor State
     let selectedDrinkId = 'lagavulin16';
     let currentServeMode = 'neat';
     let toastTimer = null;
 
-    // --- Guide Modal Controls ---
-    function toggleGuideModal(open) {
+    // --- Guide Modal Toggle ---
+    function toggleGuideModal(forceState) {
       const modal = document.getElementById('guideModal');
       if (!modal) return;
-      modal.classList.toggle('hidden', !open);
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : modal.classList.contains('hidden');
+      modal.classList.toggle('hidden', !shouldOpen);
     }
 
-    // --- Persistence (localStorage) ---
+    // --- LocalStorage Load & Save ---
     function loadPersistedState() {
       try {
-        const savedDna = localStorage.getItem(STORAGE_KEYS.dna);
-        if (savedDna) {
-          const parsedDna = JSON.parse(savedDna);
-          if (parsedDna && typeof parsedDna === 'object') {
-            ['sweet', 'acid', 'bitter', 'smoke', 'herbal'].forEach(k => {
-              const val = Number(parsedDna[k]);
-              if (!Number.isNaN(val) && val >= 0 && val <= 100) {
-                baseUserDNA[k] = snapToFiveScale(val);
-              }
-            });
+        const savedDna = JSON.parse(localStorage.getItem(STORAGE_KEYS.dna) || 'null');
+        if (savedDna && typeof savedDna === 'object') {
+          ['sweet', 'acid', 'bitter', 'smoke', 'herbal'].forEach(k => {
+            if (typeof savedDna[k] === 'number' && !Number.isNaN(savedDna[k])) {
+              baseUserDNA[k] = snapToFiveScale(savedDna[k]);
+            }
+          });
+        }
+
+        const savedQuiz = JSON.parse(localStorage.getItem(STORAGE_KEYS.quiz) || 'null');
+        if (savedQuiz && typeof savedQuiz === 'object') {
+          if (savedQuiz.answers && typeof savedQuiz.answers === 'object') {
+            quizAnswers = {
+              coffee: savedQuiz.answers.coffee || null,
+              snack: savedQuiz.answers.snack || null,
+              fresh: savedQuiz.answers.fresh || null
+            };
+          }
+          if (typeof savedQuiz.collapsed === 'boolean') {
+            isQuizCollapsed = savedQuiz.collapsed;
+          }
+          if (typeof savedQuiz.step === 'number') {
+            activeQuizStep = Math.max(0, Math.min(2, savedQuiz.step));
           }
         }
 
-        const savedQuiz = localStorage.getItem(STORAGE_KEYS.quiz);
-        if (savedQuiz) {
-          const parsedQuiz = JSON.parse(savedQuiz);
-          if (parsedQuiz && typeof parsedQuiz === 'object') {
-            if (parsedQuiz.answers && typeof parsedQuiz.answers === 'object') {
-              quizAnswers = {
-                coffee: parsedQuiz.answers.coffee || null,
-                snack: parsedQuiz.answers.snack || null,
-                fresh: parsedQuiz.answers.fresh || null
-              };
-            }
-            if (typeof parsedQuiz.collapsed === 'boolean') {
-              isQuizCollapsed = parsedQuiz.collapsed;
-            }
-          }
+        const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEYS.favorites) || '[]');
+        if (Array.isArray(savedFavs)) {
+          favoriteIds = savedFavs.filter(id => DRINKS.some(d => d.id === id));
         }
 
-        const rawFavs = localStorage.getItem(STORAGE_KEYS.favorites);
-        const rawRatings = localStorage.getItem(STORAGE_KEYS.ratings);
-        if (rawFavs) {
-          const parsedFavs = JSON.parse(rawFavs);
-          if (Array.isArray(parsedFavs)) {
-            favoriteIds = parsedFavs.filter(id => DRINKS.some(d => d.id === id));
-          }
-        }
-        if (rawRatings) {
-          const parsedRatings = JSON.parse(rawRatings);
-          if (parsedRatings && typeof parsedRatings === 'object') {
-            Object.entries(parsedRatings).forEach(([id, stars]) => {
-              const num = Number(stars);
-              if (DRINKS.some(d => d.id === id) && num >= 1 && num <= 5) {
-                userRatings[id] = Math.round(num);
-              }
-            });
-          }
+        const savedRatings = JSON.parse(localStorage.getItem(STORAGE_KEYS.ratings) || '{}');
+        if (savedRatings && typeof savedRatings === 'object') {
+          const cleanRatings = {};
+          Object.keys(savedRatings).forEach(id => {
+            const val = Number(savedRatings[id]);
+            if (DRINKS.some(d => d.id === id) && val >= 1 && val <= 5) {
+              cleanRatings[id] = val;
+            }
+          });
+          userRatings = cleanRatings;
         }
       } catch (e) {
-        favoriteIds = [];
-        userRatings = {};
+        // Ignore storage errors in restricted environments
       }
     }
 
@@ -1125,7 +1204,8 @@
         localStorage.setItem(STORAGE_KEYS.dna, JSON.stringify(baseUserDNA));
         localStorage.setItem(STORAGE_KEYS.quiz, JSON.stringify({
           answers: quizAnswers,
-          collapsed: isQuizCollapsed
+          collapsed: isQuizCollapsed,
+          step: activeQuizStep
         }));
         localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favoriteIds));
         localStorage.setItem(STORAGE_KEYS.ratings, JSON.stringify(userRatings));
@@ -1149,7 +1229,7 @@
       }, 3200);
     }
 
-    // --- 5-Level Flavor Scale Sync & Controls ---
+    // --- 5-Stop Stepped Slider Sync & Controls ---
     function getLevelLabelForScore(val) {
       return FIVE_SCALE_LABELS[snapToFiveScale(val)];
     }
@@ -1157,6 +1237,7 @@
     function syncSlidersToBaseDNA() {
       ['sweet', 'acid', 'bitter', 'smoke', 'herbal'].forEach(flavor => {
         const currentVal = snapToFiveScale(baseUserDNA[flavor]);
+        const stepIdx = Math.round(currentVal / 25);
         baseUserDNA[flavor] = currentVal;
 
         const badge = document.getElementById('val-' + flavor);
@@ -1164,41 +1245,55 @@
           badge.textContent = FIVE_SCALE_LABELS[currentVal];
         }
 
-        document.querySelectorAll(`.flavor-scale-btn[data-flavor="${flavor}"]`).forEach(btn => {
-          const btnLevel = Number(btn.dataset.level);
-          if (btnLevel === currentVal) {
-            btn.setAttribute('aria-checked', 'true');
-            btn.className = 'flavor-scale-btn py-2 px-1 rounded-xl border border-amber-400 bg-amber-500/20 text-amber-200 flex items-center justify-center shadow-sm transition';
-          } else {
-            btn.setAttribute('aria-checked', 'false');
-            btn.className = 'flavor-scale-btn py-2 px-1 rounded-xl border border-zinc-800 bg-zinc-950/90 text-zinc-400 hover:border-zinc-600 hover:text-zinc-200 flex items-center justify-center transition';
-          }
+        const slider = document.getElementById('slider-' + flavor);
+        if (slider) {
+          slider.value = String(stepIdx);
+        }
+
+        const fill = document.getElementById('fill-' + flavor);
+        if (fill) {
+          fill.style.width = `${currentVal}%`;
+        }
+
+        document.querySelectorAll(`.stop-dot-${flavor}`).forEach((dot, idx) => {
+          dot.className = `stop-dot-${flavor} w-1.5 h-1.5 rounded-full transition-colors ${idx <= stepIdx ? 'bg-amber-300' : 'bg-zinc-600'}`;
         });
       });
     }
 
-    function setFlavorLevel(flavorKey, levelVal) {
-      baseUserDNA[flavorKey] = snapToFiveScale(levelVal);
+    function onStepSliderInput(flavorKey, stepIndex) {
+      const clampedStep = Math.max(0, Math.min(4, Number(stepIndex) || 0));
+      baseUserDNA[flavorKey] = clampedStep * 25;
       updateDNA(true);
     }
 
     function resetSlidersToDefault() {
       baseUserDNA = { ...DEFAULT_DNA };
       quizAnswers = { coffee: null, snack: null, fresh: null };
+      activeQuizStep = 0;
       isQuizCollapsed = false;
       syncSlidersToBaseDNA();
       syncQuizUI();
-      updateDNA(false);
-      showToast('Flavor levels reset to defaults (Smoke: None)');
+      updateDNA(true);
+      showToast('Flavors reset to default (Smoke: None)');
     }
 
-    // --- 30-Second Quick Taste Quiz Logic ---
+    // --- 30-Second Stepped Quick Taste Quiz Logic ---
+    function setQuizStep(stepIdx) {
+      activeQuizStep = Math.max(0, Math.min(2, Number(stepIdx) || 0));
+      syncQuizUI();
+    }
+
+    function stepQuiz(delta) {
+      setQuizStep(activeQuizStep + delta);
+    }
+
     function setQuizCollapsed(collapsed, manualDone = false) {
       isQuizCollapsed = Boolean(collapsed);
       syncQuizUI();
       persistState();
       if (manualDone) {
-        showToast('Taste Quiz saved! Tap "Retake Quick Taste Quiz" anytime to edit.');
+        showToast('Taste Quiz saved! Tap "Quick Taste Quiz" anytime to edit.');
       }
     }
 
@@ -1210,19 +1305,38 @@
       const collapsedBadge = document.getElementById('quizCollapsedBadge');
 
       if (statusBadge) {
-        statusBadge.textContent = answeredCount === 3 ? '✓ 3/3 Applied' : `${answeredCount}/3 answered`;
+        statusBadge.textContent = answeredCount === 3 ? '✓ 3/3 Applied' : `Step ${activeQuizStep + 1} of 3`;
         statusBadge.className = answeredCount === 3
           ? 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold'
-          : 'text-[10px] px-2 py-0.5 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-300 font-semibold';
+          : 'text-[10px] px-2 py-0.5 rounded-full bg-zinc-950 border border-zinc-800 text-zinc-400 font-semibold';
       }
 
       if (collapsedBadge) {
-        collapsedBadge.textContent = answeredCount > 0 ? `✓ ${answeredCount}/3 Applied` : 'Open Quiz';
+        collapsedBadge.textContent = answeredCount > 0 ? `✓ ${answeredCount}/3 Applied • Retake` : 'Open Quiz';
       }
 
       if (collapsedBtn && expandedCard) {
         collapsedBtn.classList.toggle('hidden', !isQuizCollapsed);
         expandedCard.classList.toggle('hidden', isQuizCollapsed);
+      }
+
+      [0, 1, 2].forEach(idx => {
+        const stepEl = document.getElementById(`quiz-step-${idx}`);
+        if (stepEl) stepEl.classList.toggle('hidden', idx !== activeQuizStep);
+      });
+
+      document.querySelectorAll('.quiz-dot').forEach((dot, idx) => {
+        dot.className = idx === activeQuizStep
+          ? 'quiz-dot w-5 h-1.5 rounded-full bg-amber-400 transition'
+          : 'quiz-dot w-2 h-1.5 rounded-full bg-zinc-700 hover:bg-zinc-500 transition';
+      });
+
+      const prevBtn = document.getElementById('quizPrevBtn');
+      const nextBtn = document.getElementById('quizNextBtn');
+      if (prevBtn) prevBtn.classList.toggle('hidden', activeQuizStep === 0);
+      if (nextBtn) {
+        nextBtn.textContent = activeQuizStep === 2 ? 'Done ✓' : 'Next →';
+        nextBtn.onclick = activeQuizStep === 2 ? () => setQuizCollapsed(true, true) : () => stepQuiz(1);
       }
 
       document.querySelectorAll('.quiz-btn').forEach(btn => {
@@ -1289,11 +1403,13 @@
         isQuizCollapsed = true;
         syncQuizUI();
         persistState();
-        showToast('Quiz complete! Your flavor levels are set and the quiz shrunk above.');
+        showToast('Quiz complete! Your flavor sliders are updated.');
       } else {
+        if (activeQuizStep < 2) {
+          activeQuizStep += 1;
+        }
         syncQuizUI();
         persistState();
-        showToast(`Updated your flavors (${answeredCount}/3 quiz answers applied)`);
       }
     }
 
@@ -1610,6 +1726,15 @@
       svg.innerHTML = html;
     }
 
+    // --- Collapsible Tasting History Drawer ---
+    function toggleHistoryDrawer(forceState) {
+      isHistoryExpanded = typeof forceState === 'boolean' ? forceState : !isHistoryExpanded;
+      const body = document.getElementById('historyDrawerBody');
+      const chevron = document.getElementById('historyChevron');
+      if (body) body.classList.toggle('hidden', !isHistoryExpanded);
+      if (chevron) chevron.style.transform = isHistoryExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
     function renderTastingHistory() {
       const ratedIds = Object.keys(userRatings);
       const uniqueIds = Array.from(new Set([...favoriteIds, ...ratedIds]));
@@ -1619,13 +1744,13 @@
       const listEl = document.getElementById('tastingHistoryList');
 
       countBadge.textContent = uniqueIds.length;
-      subtitle.textContent = `${ratedIds.length} rated • ${favoriteIds.length} saved — your ratings automatically refine recommendations.`;
+      subtitle.textContent = `${ratedIds.length} rated • ${favoriteIds.length} saved`;
       resetBtn.classList.toggle('hidden', uniqueIds.length === 0);
 
       if (uniqueIds.length === 0) {
         listEl.innerHTML = `
-          <div class="text-[11px] text-zinc-400 bg-zinc-950/70 border border-dashed border-zinc-800 rounded-xl p-3 text-center">
-            No drinks saved or rated yet. Tap <span class="text-rose-400 font-bold">♡</span> or <span class="text-amber-400 font-bold">★</span> on any drink in <strong>Discover</strong> to train your profile.
+          <div class="text-[11px] text-zinc-400 bg-zinc-950/70 border border-dashed border-zinc-800 rounded-xl p-2.5 text-center">
+            No drinks saved or rated yet. Tap <span class="text-rose-400 font-bold">♡</span> or <span class="text-amber-400 font-bold">★</span> on any drink in <strong>Discover</strong>.
           </div>
         `;
         return;
